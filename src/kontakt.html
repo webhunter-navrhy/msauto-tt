@@ -1,0 +1,30 @@
+{% extends "_base.html" %}
+{% from "_formular.html" import formular, kontaktne %}
+{% set titulek = 'Kontakt – autobazár MSAUTO-TT, Trstínska cesta 15, Trnava' %}
+{% set popis = 'Autobazár MSAUTO-TT, Trstínska cesta 15, 917 01 Trnava. Telefón 0948 856 551, e-mail msautott@gmail.com. Obhliadky áut na objednávku, pondelok až nedeľa.' %}
+{% set cesta = 'kontakt/' %}
+{% block obsah %}
+<section class="podstranka-hlava podstranka-hlava--uzka">
+  <div class="wrap">
+    <h1>Kontaktujte nás</h1>
+    <p class="podstranka-hlava__perex">V prípade akýchkoľvek otázok nás neváhajte kontaktovať. Veľmi radi pomôžeme.</p>
+  </div>
+</section>
+<section class="sekcia kontakt-strana" aria-label="Kontaktné údaje a formulár">
+  <div class="wrap kontakt-strana__mriezka">
+    <div class="kontakt-strana__udaje">
+      <a class="kontakt-blok__tel" href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a>
+      <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
+      <dl class="kontakt-strana__dl">
+        <div><dt>Adresa</dt><dd>{{ site.kontakt.adresa.ulice }}<br>{{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</dd></div>
+        <div><dt>Otvorené</dt><dd>Pondelok – nedeľa, na objednávku</dd></div>
+      </dl>
+      <a class="odkaz-sipka" href="{{ site.mapa }}" target="_blank" rel="noopener">Otvoriť v mapách</a>
+    </div>
+    <div>
+      <h2 class="nadpis-mini">Napíšte nám</h2>
+      {% call formular(site.formular.predmet, 'Odoslať správu') %}{{ kontaktne() }}{% endcall %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "_base.html" %}
+{% from "_formular.html" import formular, pole, vyber %}
+{% set titulek = 'Výkup áut a komisionálny predaj – MSAUTO-TT Trnava' %}
+{% set popis = 'Chcete predať auto? Ohodnoťte ho online, pošlite fotky a ozveme sa s cenou. Výkup s garantovanou sumou alebo komisionálny predaj v autobazári v Trnave.' %}
+{% set cesta = 'predat-auto/' %}
+{% block telo %}fialova-hlava{% endblock %}
+{% block obsah %}
+<section class="predat-hlava">
+  <div class="wrap predat-hlava__mriezka">
+    <div>
+      <p class="nadpis-mini">Výkup a komisionálny predaj</p>
+      <h1>Chcete predať svoje auto?</h1>
+    </div>
+    <p class="predat-hlava__perex">Ohodnoťte auto online. Vyplňte údaje, pridajte fotky a ozveme sa s cenovou ponukou v čo najkratšom čase. Počas písania vidíte, ako bude vyzerať cenovka vášho auta.</p>
+  </div>
+</section>
+
+<section class="sekcia vykup" aria-labelledby="vykup-h">
+  <div class="wrap vykup__mriezka">
+    <div class="vykup__formular">
+      <h2 id="vykup-h" class="nadpis-mini">Ohodnoťte svoje vozidlo online</h2>
+      {% call formular('Výkup auta z webu', 'Poslať na ocenenie', trieda='formular--vykup', subory=True) %}
+        <div class="formular__skupina" data-cenovka-form-skupina>
+          <h3>Auto</h3>
+          {{ pole('znacka', 'Značka', req=True, placeholder='napr. Škoda') }}
+          {{ pole('model', 'Model', req=True, placeholder='napr. Octavia III') }}
+          {{ pole('motor', 'Motorizácia', placeholder='napr. 2.0 TDI 110 kW') }}
+          {{ pole('rok', 'Rok výroby', inputmode='numeric', placeholder='napr. 2016') }}
+          {{ pole('km', 'Počet najazdených km', inputmode='numeric', placeholder='napr. 185 000') }}
+          {{ vyber('prevodovka', 'Prevodovka', ['Manuálna', 'Automatická']) }}
+          {{ vyber('pohon', 'Pohon', ['4x2', '4x4']) }}
+          {{ pole('vybava', 'Hlavná výbava', typ='textarea', siroke=True, placeholder='Klimatizácia, navigácia, ťažné…') }}
+        </div>
+        <div class="formular__skupina">
+          <h3>História</h3>
+          {{ vyber('servisna_knizka', 'Servisná knižka', ['Áno', 'Nie']) }}
+          {{ vyber('povod', 'Pôvod', ['Slovensko', 'Dovezené']) }}
+          {{ vyber('nehody', 'Nehody', ['Nehavarované', 'Havarované', 'Časti len prelakované', 'Nelakované'], siroke=True) }}
+          {{ vyber('majitel', 'Koľký ste majiteľ', ['1.', '2.', '3.', '4.', '5.']) }}
+          {{ vyber('odpocet_dph', 'Odpočet DPH', ['Áno', 'Nie']) }}
+          {{ pole('vin', 'VIN (nepovinné)', siroke=True) }}
+        </div>
+        <div class="formular__skupina">
+          <h3>Cena a fotky</h3>
+          {{ pole('cena', 'Vaša predstava o cene (€)', inputmode='numeric', siroke=True) }}
+          <label class="pole pole--siroke pole--subor"><span class="pole__nazov">Fotografie (najviac 10)</span><input type="file" name="fotky" accept="image/*" multiple data-subor><span class="subor" aria-hidden="true"><span class="subor__btn">Pridať fotky</span><span class="subor__stav">Zatiaľ žiadne fotky</span></span></label>
+        </div>
+        <div class="formular__skupina">
+          <h3>Kontakt</h3>
+          {{ pole('meno', 'Meno a priezvisko', req=True, ac='name') }}
+          {{ pole('telefon', 'Telefón', typ='tel', req=True, ac='tel') }}
+          {{ pole('email', 'E-mail', typ='email', req=True, ac='email', siroke=True) }}
+          {{ pole('popis', 'Popis', typ='textarea', req=True, siroke=True, placeholder='Stav auta, čo treba vedieť, kedy ho môžete ukázať') }}
+        </div>
+      {% endcall %}
+    </div>
+    <aside class="vykup__nahlad" aria-label="Náhľad cenovky vášho auta">
+      <div class="cenovka cenovka--ziva" data-cenovka>
+        <span class="cenovka__stitok">Vaše auto</span>
+        <span class="cenovka__cena" data-k="cena">? €</span>
+        <span class="cenovka__nazov" data-k="nazov">Značka a model</span>
+        <span class="cenovka__riadok"><span data-k="motor">Motor</span></span>
+        <span class="cenovka__riadok"><span data-k="rok">Rok</span><span data-k="km">Km</span></span>
+        <span class="cenovka__riadok"><span data-k="prevodovka">Prevodovka</span><span data-k="pohon">Pohon</span></span>
+        <span class="cenovka__riadok"><span data-k="fotky">Bez fotiek</span></span>
+      </div>
+      <p class="vykup__pozn">Cena na cenovke je vaša predstava. Konkrétnu sumu od nás dostanete po obhliadke auta.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sekcia kroky" aria-labelledby="kroky-h">
+  <div class="wrap kroky__mriezka">
+    <h2 id="kroky-h">Ako to funguje</h2>
+    <ol class="kroky__zoznam">
+      <li><h3>Pristavíte auto</h3><p>Po vopred dohodnutom termíne pristavíte vozidlo na prevádzku na Trstínskej ceste 15, kde prebehne obhliadka.</p></li>
+      <li><h3>Posúdime ho</h3><p>Naši pracovníci vozidlo posúdia – stav, históriu aj papiere.</p></li>
+      <li><h3>Dostanete sumu</h3><p>Vozidlo oceníme a dostanete konkrétnu sumu, ktorá je z našej strany garantovaná.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sekcia komisia" id="komisia" aria-labelledby="komisia-h">
+  <div class="wrap komisia__mriezka">
+    <div>
+      <p class="nadpis-mini">Komisionálny predaj</p>
+      <h2 id="komisia-h">Nechcete sa trápiť s inzerátmi? Predáme ho za vás.</h2>
+      <p>Ak ste momentálne zaneprázdnení alebo len nemáte chuť podávať inzeráty a vybavovať telefonáty, zverte predaj nám. Postaráme sa o vyčistenie a nafotenie auta, vystavíme ho u nás a vybavíme zmluvy, odhlásenie aj prepis vozidla.</p>
+      <a class="tlacidlo" href="tel:{{ site.kontakt.telefon_intl }}">Dohodnúť komisiu {{ site.kontakt.telefon }}</a>
+    </div>
+    <div class="komisia__podmienky">
+      <h3>Podmienky prijatia auta do komisie</h3>
+      <ol>
+        <li>Vozidlo je plne pojazdné, bez technických závad.</li>
+        <li>Vozidlo je kompletne vyčistené.</li>
+        <li>Má platnú technickú a emisnú kontrolu a platné zákonné poistenie.</li>
+        <li>Pri vozidlách bez servisnej histórie podpíšete čestné vyhlásenie o pravosti najazdených km.</li>
+        <li>Stočené km alebo technickú chybu nám povedzte vopred. Aj také auto sa dá predať čestne – uvedieme to v inzeráte.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+{% endblock %}

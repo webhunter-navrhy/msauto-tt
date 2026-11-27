@@ -1,0 +1,17 @@
+{% extends "_base.html" %}
+{% set titulek = 'Stránka sa nenašla – MSAUTO-TT' %}
+{% set noindex = True %}
+{% block obsah %}
+<section class="chyba">
+  <div class="wrap">
+    <div class="cenovka cenovka--prazdna cenovka--404">
+      <span class="cenovka__stitok">Predané?</span>
+      <span class="cenovka__cena">404</span>
+      <span class="cenovka__nazov">Túto stránku na ploche nenájdeme</span>
+    </div>
+    <h1>Stránka sa nenašla</h1>
+    <p>Možno auto už odišlo k novému majiteľovi. Pozrite sa, čo máme teraz.</p>
+    <a class="tlacidlo" href="{{ url('ponuka') }}">Ponuka áut</a>
+  </div>
+</section>
+{% endblock %}

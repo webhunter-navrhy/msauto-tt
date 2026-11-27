@@ -1,0 +1,15 @@
+<section class="sekcia kontakt-blok" id="kontakt" aria-labelledby="kontakt-h">
+  <div class="wrap kontakt-blok__mriezka">
+    <div>
+      <h2 id="kontakt-h">Príďte sa pozrieť</h2>
+      <p class="kontakt-blok__pozn">Na prevádzke sme <strong>na objednávku</strong>, pondelok až nedeľa. Zavolajte a dohodneme čas, keď vám auto ukážeme.</p>
+      <a class="kontakt-blok__tel" href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a>
+      <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
+    </div>
+    <div class="kontakt-blok__adresa">
+      <p class="nadpis-mini">Adresa</p>
+      <p class="kontakt-blok__ulica">{{ site.kontakt.adresa.ulice }}<br>{{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</p>
+      <a class="odkaz-sipka" href="{{ site.mapa }}" target="_blank" rel="noopener">Navigovať</a>
+    </div>
+  </div>
+</section>

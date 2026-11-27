@@ -1,0 +1,169 @@
+{% extends "_base.html" %}
+{% from "_makra.html" import karta, spec %}
+{% set titulek = 'Autobazár Trnava MSAUTO-TT – ojazdené autá, výkup, na objednávku' %}
+{% set cesta = '' %}
+{% set auta = data.auta %}
+{% set hero = auta|selectattr('slug', 'equalto', 'volkswagen-multivan-t6-bulli-_-2-0-tdi')|first %}
+{% set ceny = auta|map(attribute='cena')|select|list %}
+{% set pasma = [
+  {'nazov': 'do 5 000 €', 'od': 0, 'do': 5000, 'q': '?do=5000'},
+  {'nazov': '5 – 10 000 €', 'od': 5000, 'do': 10000, 'q': '?od=5000&do=10000'},
+  {'nazov': '10 – 20 000 €', 'od': 10000, 'do': 20000, 'q': '?od=10000&do=20000'},
+  {'nazov': 'nad 20 000 €', 'od': 20000, 'do': 999999, 'q': '?od=20000'}
+] %}
+{% set kategorie = [
+  ('rodinne', 'Rodinné', 'kombi, MPV, minibusy, limuzíny'),
+  ('pracovne', 'Pracovné', 'dodávky, odťahovka, príves'),
+  ('sportove', 'Športové', 'kupé, kabriolety, hot-hatch'),
+  ('suv', 'SUV', 'aj 4×4'),
+  ('mestske', 'Malé mestské', 'hatchbacky do mesta'),
+  ('veterani', 'Veteráni', 'roky 1969 – 1993'),
+  ('ine', 'Iné', 'traktor, štvorkolka')
+] %}
+{% block telo %}uvod{% endblock %}
+{% block obsah %}
+<section class="hero">
+  <div class="wrap hero__mriezka">
+    <div class="hero__text">
+      <p class="nadpis-mini">Autobazár · {{ site.kontakt.adresa.ulice }}, Trnava</p>
+      <h1>Autá od najlacnejších po luxusné</h1>
+      <p class="hero__perex">Rodinné, pracovné, športové aj malé mestské. Na ploche stojí {{ auta|length }} áut od {{ ceny|min|cena }} do {{ ceny|max|cena }} a s výberom vám radi poradíme.</p>
+      <div class="hero__akcie">
+        <a class="tlacidlo" href="{{ url('ponuka') }}">Pozrieť ponuku</a>
+        <a class="odkaz-sipka" href="{{ url('predat-auto') }}">Chcem predať auto</a>
+      </div>
+    </div>
+    <figure class="hero__foto">
+      {{ img('hero.jpg', 'Volkswagen Multivan T6 Bulli v červeno-bielej farbe pred garážami autobazáru', sizes='(max-width: 900px) 100vw, 60vw') }}
+      <a class="cenovka cenovka--hero" href="{{ url('auto/' ~ hero.slug) }}">
+        <span class="cenovka__stitok">Za sklom</span>
+        <span class="cenovka__cena">{{ hero.cena|cena }}</span>
+        <span class="cenovka__nazov">VW Multivan T6 Bulli 2.0 TDI</span>
+        <span class="cenovka__spec">{{ spec(hero) }}</span>
+      </a>
+    </figure>
+  </div>
+</section>
+
+<section class="sekcia pasma" aria-labelledby="pasma-h">
+  <div class="wrap">
+    <div class="hlava">
+      <h2 id="pasma-h">Koľko chcete dať za auto?</h2>
+      <p>Začnite rozpočtom. Kliknite na pásmo a uvidíte len autá, ktoré doň padnú.</p>
+    </div>
+    <ul class="pasma__zoznam" role="list">
+      {% for p in pasma %}
+      {% set v = auta|selectattr('cena')|selectattr('cena', 'ge', p.od)|selectattr('cena', 'lt', p.do)|list %}
+      <li>
+        <a class="pasmo" href="{{ url('ponuka') }}{{ p.q }}">
+          <span class="pasmo__suma">{{ p.nazov }}</span>
+          <span class="pasmo__pocet">{{ v|length }} {{ tvar(v|length, 'auto', 'autá', 'áut') }}</span>
+          <span class="pasmo__nahlady" aria-hidden="true">
+            {% for a in (v|sort(attribute='pridane', reverse=true))[:3] %}<span>{{ img(a.foto[0], '', sizes='120px') }}</span>{% endfor %}
+          </span>
+          <span class="pasmo__sipka" aria-hidden="true">→</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sekcia nove" aria-labelledby="nove-h">
+  <div class="wrap">
+    <div class="hlava hlava--riadok">
+      <h2 id="nove-h">Nové na ploche</h2>
+      <a class="odkaz-sipka" href="{{ url('ponuka') }}">Celá ponuka ({{ auta|length }})</a>
+    </div>
+    <div class="mriezka-aut">
+      {% for a in auta[:6] %}{{ karta(a) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sekcia kategorie" aria-labelledby="kat-h">
+  <div class="wrap">
+    <h2 id="kat-h" class="nadpis-mini">Čo hľadáte</h2>
+    <ul class="kategorie__index" role="list">
+      {% for k, n, pozn in kategorie %}
+      {% set v = auta|selectattr('kategorie', 'contains', k)|list %}
+      <li><a href="{{ url('ponuka') }}?kat={{ k }}"><span class="kategorie__nazov">{{ n }}</span><sup>{{ v|length }}</sup><span class="kategorie__pozn">{{ pozn }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="predat" aria-labelledby="predat-h">
+  <div class="wrap predat__mriezka">
+    <div>
+      <p class="nadpis-mini">Výkup a komisionálny predaj</p>
+      <h2 id="predat-h">Chcete predať svoje auto?</h2>
+      <p class="predat__perex">Vyplňte pár údajov a pošlite fotky. Ozveme sa s cenovou ponukou v čo najkratšom čase.</p>
+      <dl class="predat__moznosti">
+        <div><dt>Výkup</dt><dd>Auto pristavíte na prevádzku, posúdime ho a dostanete konkrétnu sumu, ktorú garantujeme.</dd></div>
+        <div><dt>Komisionálny predaj</dt><dd>Auto vystavíme u nás, vyčistíme, nafotíme a vybavíme zmluvy, odhlásenie aj prepis.</dd></div>
+      </dl>
+      <a class="tlacidlo tlacidlo--biele" href="{{ url('predat-auto') }}">Oceniť auto online</a>
+    </div>
+    <a class="cenovka cenovka--prazdna" href="{{ url('predat-auto') }}" aria-label="Vyplniť cenovku vášho auta">
+      <span class="cenovka__stitok">Vaše auto</span>
+      <span class="cenovka__cena">? €</span>
+      <span class="cenovka__riadok"><span>Značka a model</span></span>
+      <span class="cenovka__riadok"><span>Rok</span><span>Km</span></span>
+      <span class="cenovka__riadok"><span>Palivo</span><span>Prevodovka</span></span>
+      <span class="cenovka__pozn">Túto cenovku si vyplníte vo formulári.</span>
+    </a>
+  </div>
+</section>
+
+<section class="sekcia objednavka" aria-labelledby="obj-h">
+  <div class="wrap objednavka__mriezka">
+    <figure class="objednavka__foto">{{ img('auta/skoda-superb-iv-2-0-tdi-dsg_-40-000-km/1.jpg', 'Škoda Superb IV čiernej farby pred autobazárom', sizes='(max-width: 900px) 100vw, 50vw') }}</figure>
+    <div class="objednavka__text">
+      <p class="nadpis-mini">Autá na objednávku</p>
+      <h2 id="obj-h">Nenašli ste svoje auto? Nájdeme vám ho.</h2>
+      <p>Napíšte, aké auto hľadáte – značku, rok, motor, výbavu, približný počet km. Každá ponuka, ktorú vám pošleme e-mailom, bude mať fotky, popis, výbavu aj prípadné poškodenia.</p>
+      <p>Cenu uvádzame vždy vrátane všetkých poplatkov za dovoz a prihlásenie do evidencie.</p>
+      <a class="tlacidlo" href="{{ url('na-objednavku') }}">Zadať auto na objednávku</a>
+    </div>
+  </div>
+</section>
+
+<section class="sekcia sluzby" aria-labelledby="sluzby-h">
+  <div class="wrap sluzby__mriezka">
+    <div class="sluzby__hlava">
+      <h2 id="sluzby-h">Všetko okolo auta vybavíme</h2>
+      <p>Od výberu cez kontrolu a papiere až po dovoz pred dom.</p>
+      <a class="odkaz-sipka" href="{{ url('sluzby') }}">Všetky služby</a>
+    </div>
+    <ul class="sluzby__zoznam" role="list">
+      {% for s in data.sluzby %}
+      <li><a href="{{ url(s.odkaz.split('#')[0]) }}{{ ('#' ~ s.odkaz.split('#')[1]) if '#' in s.odkaz else '' }}"><h3>{{ s.nazov }}</h3><p>{{ s.kratko }}</p></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sekcia recenzie" aria-labelledby="rec-h">
+  <div class="wrap">
+    <h2 id="rec-h" class="recenzie__motto">Naším mottom je obojstranná spokojnosť.</h2>
+    <p class="recenzie__zdroj">Čo o nás napísali zákazníci na Google</p>
+    <div class="recenzie__mriezka">
+      <blockquote class="recenzia recenzia--velka">
+        <p>MS Auto-TT odporúčam každému, kto chce kúpiť alebo predať auto. Na jednom mieste zabezpečia všetky veci s tým spojené, či už prepis auta, poistenie, zabezpečenie vozidiel, servis a mnoho ďalších služieb. A musím vyzdvihnúť aj ústretový a profesionálny prístup chlapcov z tímu, ktorí ochotne poradia a pomôžu.</p>
+        <footer>Silvia H. · Google</footer>
+      </blockquote>
+      <blockquote class="recenzia">
+        <p>Prvýkrát kupujem auto z bazáru a v MS Auto-TT prebehlo všetko v poriadku. Chalani sú ústretoví a auto odovzdávajú vyčistené a upratané. Výborný prístup.</p>
+        <footer>Tomáš B. · Google</footer>
+      </blockquote>
+      <blockquote class="recenzia">
+        <p>Kúpil som auto, všetko super!</p>
+        <footer>Martin M. · Google</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+{% include "_kontakt.html" %}
+{% endblock %}

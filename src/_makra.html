@@ -1,0 +1,14 @@
+{% macro spec(a) -%}
+{{ [a.rok, (a.km|km) if a.km else None, a.palivo, (a.prevodovka|replace('Automatická','Automat')|replace('Manuálna','Manuál')) if a.prevodovka else None]|select|join(' · ') }}
+{%- endmacro %}
+
+{% macro karta(a, sizes='(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw') -%}
+<a class="karta" href="{{ url('auto/' ~ a.slug) }}">
+  <span class="karta__foto">{{ img(a.foto[0], a.nazov ~ ' – fotka z ponuky', sizes=sizes) }}</span>
+  <span class="cenovka">
+    <span class="cenovka__cena">{{ a.cena|cena }}{% if a.cena_pozn %} <small>{{ a.cena_pozn }}</small>{% endif %}</span>
+    <span class="cenovka__nazov">{{ a.nazov }}</span>
+    <span class="cenovka__spec">{{ spec(a) or 'Údaje na telefóne' }}</span>
+  </span>
+</a>
+{%- endmacro %}

@@ -1,0 +1,87 @@
+{% extends "_base.html" %}
+{% from "_makra.html" import karta, spec %}
+{% from "_formular.html" import formular, pole, kontaktne %}
+{% set a = auto %}
+{% set t1 = a.nazov ~ ' – ' ~ (a.cena|cena) ~ ' | MSAUTO-TT Trnava' %}
+{% set titulek = t1 if t1|length <= 70 else (a.nazov ~ ' – ' ~ (a.cena|cena)) %}
+{% set titulek = titulek if titulek|length <= 70 else a.nazov %}
+{% set p1 = a.nazov ~ ' v autobazári MSAUTO-TT v Trnave: ' ~ ([a.rok, (a.km|km) if a.km else None, a.palivo, a.prevodovka]|select|join(', ')) ~ '. Cena ' ~ (a.cena|cena) ~ '.' %}
+{% set popis = p1 if p1|length <= 170 else p1[:167] ~ '…' %}
+{% set cesta = 'auto/' ~ a.slug ~ '/' %}{% set sekcia = 'ponuka' %}
+{% set jsonld %}{"@context":"https://schema.org","@type":"Car","name":{{ a.nazov|tojson }},"image":{{ (site.url ~ img_url(a.foto[0])[base|length:])|tojson }}{% if a.vin %},"vehicleIdentificationNumber":{{ a.vin|tojson }}{% endif %}{% if a.rok %},"vehicleModelDate":"{{ a.rok }}"{% endif %}{% if a.km %},"mileageFromOdometer":{"@type":"QuantitativeValue","value":{{ a.km }},"unitCode":"KMT"}{% endif %}{% if a.palivo %},"fuelType":{{ a.palivo|tojson }}{% endif %}{% if a.farba %},"color":{{ a.farba|tojson }}{% endif %},"offers":{"@type":"Offer","price":{{ a.cena }},"priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@type":"AutoDealer","name":"MSAUTO-TT","telephone":"{{ site.kontakt.telefon_intl }}"}}}{% endset %}
+{% set riadky = [
+  ('Rok', a.rok), ('Najazdené', (a.km|km) if a.km else None), ('Palivo', a.palivo), ('Prevodovka', a.prevodovka),
+  ('Pohon', a.pohon), ('Motor', a.motor), ('Karoséria', a.karoseria), ('Farba', a.farba), ('VIN', a.vin)
+] %}
+{% block obsah %}
+<div class="wrap detail">
+  <nav class="drobky" aria-label="Omrvinky"><a href="{{ url('') }}">Úvod</a><span aria-hidden="true">/</span><a href="{{ url('ponuka') }}">Ponuka áut</a><span aria-hidden="true">/</span><span aria-current="page">{{ a.nazov }}</span></nav>
+
+  <div class="detail__mriezka">
+    <div class="galeria">
+      <div class="galeria__pas" tabindex="0" aria-label="Fotky auta, posúvajte do strán">
+        {% for f in a.foto %}<figure>{{ img(f, a.nazov ~ ' – fotka ' ~ loop.index ~ ' z ' ~ (a.foto|length), sizes='(max-width: 1000px) 100vw, 62vw') }}</figure>{% endfor %}
+      </div>
+      <div class="galeria__ovladanie">
+        <button class="galeria__sipka" type="button" data-pas="-1" aria-label="Predchádzajúca fotka">←</button>
+        <span class="galeria__cislo" data-snimka>1 / {{ a.foto|length }}</span>
+        <button class="galeria__sipka" type="button" data-pas="1" aria-label="Ďalšia fotka">→</button>
+      </div>
+      <div class="galeria__nahlady">
+        {% for f in a.foto %}<button class="galeria__nahlad" type="button" aria-label="Fotka {{ loop.index }}">{{ img(f, '', sizes='120px', eager=False) }}</button>{% endfor %}
+      </div>
+    </div>
+
+    <aside class="detail__cenovka">
+      <div class="cenovka cenovka--detail">
+        <span class="cenovka__stitok">Za sklom</span>
+        <h1 class="cenovka__nazov">{{ a.nazov }}</h1>
+        <p class="cenovka__cena">{{ a.cena|cena }}{% if a.cena_pozn %} <small>{{ a.cena_pozn }}</small>{% endif %}</p>
+        <dl class="cenovka__tabulka">
+          {% for k, v in riadky %}<div><dt>{{ k }}</dt><dd>{{ v or 'Údaj na telefóne' }}</dd></div>{% endfor %}
+        </dl>
+        <div class="cenovka__akcie">
+          <a class="tlacidlo" href="tel:{{ site.kontakt.telefon_intl }}">Zavolať {{ site.kontakt.telefon }}</a>
+          <a class="odkaz-sipka" href="#zaujem">Napísať o aute</a>
+        </div>
+        <p class="cenovka__pozn">Obhliadka na Trstínskej ceste 15 v Trnave, po dohode aj cez víkend.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="detail__spodok">
+    {% if a.popis %}
+    <section class="z-inzeratu" aria-labelledby="popis-h">
+      <h2 id="popis-h">Z inzerátu</h2>
+      {% set ok = a.popis|selectattr('t', 'equalto', 'ok')|list %}
+      {% if ok %}<ul class="z-inzeratu__ok" role="list">{% for p in ok %}<li>{{ p.s }}</li>{% endfor %}</ul>{% endif %}
+      {% for p in a.popis if p.t != 'ok' %}
+        {% if p.t == 'bod' %}<p class="z-inzeratu__bod">{{ p.s }}</p>{% else %}<p>{{ p.s }}</p>{% endif %}
+      {% endfor %}
+    </section>
+    {% endif %}
+    <section class="zaujem" id="zaujem" aria-labelledby="zaujem-h">
+      <h2 id="zaujem-h">Máte záujem?</h2>
+      <p>Napíšte nám a dohodneme obhliadku alebo skúšobnú jazdu.</p>
+      {% call formular('Záujem o auto: ' ~ a.nazov, 'Odoslať') %}
+        <input type="hidden" name="auto" value="{{ a.nazov }} ({{ a.cena|cena }})">
+        {{ kontaktne(sprava='Správa', sprava_req=False, placeholder='Kedy by ste sa prišli pozrieť?') }}
+      {% endcall %}
+    </section>
+  </div>
+</div>
+
+<section class="sekcia podobne" aria-labelledby="podobne-h">
+  <div class="wrap">
+    <div class="hlava hlava--riadok">
+      <h2 id="podobne-h">Podobné autá na ploche</h2>
+      <a class="odkaz-sipka" href="{{ url('ponuka') }}">Celá ponuka</a>
+    </div>
+    <div class="mriezka-aut">{% for b in podobne %}{{ karta(b) }}{% endfor %}</div>
+    <nav class="listovanie" aria-label="Ďalšie autá">
+      {% if predch %}<a href="{{ url('auto/' ~ predch.slug) }}"><span>← Novšie</span>{{ predch.nazov }}</a>{% else %}<span></span>{% endif %}
+      {% if dalsie %}<a class="listovanie__dalsie" href="{{ url('auto/' ~ dalsie.slug) }}"><span>Staršie →</span>{{ dalsie.nazov }}</a>{% endif %}
+    </nav>
+  </div>
+</section>
+{% endblock %}

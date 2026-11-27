@@ -1,0 +1,62 @@
+{
+  "slug": "msauto-tt",
+  "firma": "MSAUTO-TT",
+  "obor": "Autobazár – predaj ojazdených vozidiel, výkup, komisionálny predaj, autá na objednávku, kontrola pred kúpou, sprostredkovanie STK, dovoz domov",
+  "mesto": "Trnava (SK)",
+  "jazyk": "sk",
+  "puvodni_web": "https://autobazartrnava.eu/",
+  "ico": null,
+  "kontakty": {
+    "telefon": "0948 856 551",
+    "email": "msautott@gmail.com",
+    "adresa": "Trstínska cesta 15, 917 01 Trnava",
+    "oteviraci_doba": "Pondelok – Nedeľa: na objednávku",
+    "zdroj": "https://autobazartrnava.eu/ (hlavička + kontakt), https://autobazartrnava.eu/kontakt/"
+  },
+  "cilova_skupina": "Ľudia z Trnavy a okolia, ktorí kupujú ojazdené auto v rozpätí cca 1 500 – 34 000 €, chcú predať svoje auto (výkup / komisia) alebo hľadajú konkrétne auto na objednávku; aj firmy (dodávky, odťahovka, prívesy).",
+  "ton": "Priamy, ľudský, tykanie aj vykanie sa na pôvodnom webe miešajú („Kontaktuj nás“ vs. „Vám poradíme“). Na webe zjednotené na vykanie, krátke vety, žiadne reklamné superlatívy. Motto klienta: „Naším mottom je obojstranná spokojnosť“.",
+  "brand": {
+    "logo": "Fialová línia siluety auta nad nápisom MS (fialová) AUTO (čierna) -TT (fialová), kurzívne technické písmo. Prevzaté z autobazartrnava.eu (rastrové PNG z hlavičky), vektorizované potrace po farbách → img/logo.svg (svetlé pozadie) a img/logo-svetle.svg (tmavé pozadie). Tvar nemenený.",
+    "logo_zdroj": "https://autobazartrnava.eu/ – logo v hlavičke",
+    "barvy": {"fialova_logo": "#8300E9", "cierna_logo": "#111111"},
+    "pismo_puvodni": "Bez vlastného písma (štandardná WP téma).",
+    "pismo_navrh": "Sofia Sans Extra Condensed 800 (titulky, ceny na cenovkách) + Golos Text (text); obe prešli testom diakritiky ěščřžýáíéůú ĽĹĎŤŇÔÄ.",
+    "claimy": ["Naším mottom je obojstranná spokojnosť", "Od tých najlacnejších po luxusné"]
+  },
+  "fotky": {
+    "popis": "Vlastné fotky vozidiel klienta z ponuky na autobazartrnava.eu (2560×1920 px, 9–36 ks na auto). Všetky autá fotené pred tou istou tehlovou stenou s bielymi garážovými bránami na prevádzke – jednotné, teplé pozadie. Do návrhu prevzaté 7 fotiek na auto (exteriér 4 + interiér 3), zmenšené na max 1280 px, hero Multivan T6 1920 px.",
+    "zdroj": "https://autobazartrnava.eu/autobazar/ a detaily jednotlivých vozidiel (wp-content/uploads/2026/08–11)",
+    "nepouzite": ["video DuMa z YouTube na úvodnej stránke (cudzí obsah)", "fotobanková ilustrácia na úvode", "logá poisťovní a leasingových spoločností z roku 2021 (nepotvrdené, či spolupráca trvá)"]
+  },
+  "fakta": [
+    {"fakt": "Ponuka 41 vozidiel s cenou, rokom, km, palivom, prevodovkou, pohonom, motorom, VIN, farbou a popisom (stav k 27. 11. 2026)", "zdroj": "https://autobazartrnava.eu/autobazar/ + detail každého vozidla (odkaz v _data/auta.json → zdroj)"},
+    {"fakt": "Služby: Autobazár, Komisionálny predaj, Kontrola vozidla pred kúpou, Výkup vozidiel, Sprostredkovanie STK, Dovoz vozidla k vám domov, Autá na objednávku, Poistenie a financovanie vozidiel", "zdroj": "https://autobazartrnava.eu/ (zoznam služieb + menu)"},
+    {"fakt": "Možnosť financovania – „Zaobstarajte si auto“", "zdroj": "https://autobazartrnava.eu/"},
+    {"fakt": "Ponuka od najlacnejších po luxusné: rodinné (kombi, van, limuzína), pracovné (dodávky, minibusy), športové (cabrio, coupé, SUV, offroad, pick-up), malé mestské hatchbacky", "zdroj": "https://autobazartrnava.eu/"},
+    {"fakt": "Výkup: obhliadka na prevádzke po dohodnutom termíne, posúdenie, konkrétna suma garantovaná z našej strany; online formulár s fotkami (do 10)", "zdroj": "https://autobazartrnava.eu/chcem-predat-auto/"},
+    {"fakt": "Komisionálny predaj: vystavenie v bazáre, vyčistenie a nafotenie, zmluvy, odhlásenie a prepis vybavíme; 5 podmienok pristavenia", "zdroj": "https://autobazartrnava.eu/komisionalny-predaj/"},
+    {"fakt": "Autá na objednávku: úvodné stretnutie alebo telefonicky, ponuky e-mailom s fotodokumentáciou, popisom, výbavou a poškodením, cena vrátane poplatkov za dovoz a prihlásenie", "zdroj": "https://autobazartrnava.eu/auta-na-objednavku/"},
+    {"fakt": "Kontrola pred kúpou: technický stav, história, VIN, diagnostika elektronických systémov", "zdroj": "https://autobazartrnava.eu/kontrola-vozidla-pred-kupou/"},
+    {"fakt": "Dovoz až k vám domov: vozidlo prihlásime a dovezieme", "zdroj": "https://autobazartrnava.eu/dovoz-auta/"},
+    {"fakt": "Sprostredkovanie STK bez stresu a čakania", "zdroj": "https://autobazartrnava.eu/ (krátky popis služby; podstránka nedostupná – WAF)"}
+  ],
+  "recenze": [
+    {"autor": "Silvia H", "zdroj": "Google (cez Trustindex widget na https://autobazartrnava.eu/)", "text": "MS Auto-TT odporúčam každému, kto chce kúpiť alebo predať auto. Na jednom mieste zabezpečia všetky veci s tým spojené, či už prepis auta, poistenie, zabezpečenie vozidiel, servis a mnoho ďalších služieb. A musím vyzdvihnúť aj ústretový a profesionálny prístup chlapcov z tímu, ktorí ochotne poradia a pomôžu. Želám veľa spokojných zákazníkov a vaše služby ešte určite využijem."},
+    {"autor": "Tomáš B", "zdroj": "Google (cez Trustindex widget na https://autobazartrnava.eu/)", "text": "Prvýkrát kupujem auto z bazáru a v MS Auto-TT prebehlo všetko v poriadku. Chalani sú ústretoví a auto odovzdávajú vyčistené a upratané. Výborný prístup."},
+    {"autor": "Martin M", "zdroj": "Google (cez Trustindex widget na https://autobazartrnava.eu/)", "text": "Kúpil som auto, všetko super!"}
+  ],
+  "chybi": [
+    "Fotky prevádzky a ľudí z tímu (na webe sú zatiaľ len autá) – pár záberov dvora, kancelárie a „chalanov z tímu“, ktorých chvália recenzie.",
+    "IČO a obchodné meno prevádzkovateľa do pätičky (na pôvodnom webe nie sú).",
+    "Spôsob, ako budete ponuku áut aktualizovať (export z Autobazar.eu/Bazoš alebo jednoduchý admin) – v návrhu je ponuka k 27. 11. 2026.",
+    "Potvrdenie partnerov financovania a poistenia (logá na starom webe sú z roku 2021).",
+    "Podrobnosti a ceny sprostredkovania STK, výkupu a dovozu – podstránky Výkup vozidiel, Sprostredkovanie STK a Autobazár sa nedali načítať (ochrana webu).",
+    "Text o ochrane osobných údajov (GDPR) k formulárom.",
+    "Logo vo vektore (SVG/PDF) – teraz vektorizované z rastrového PNG.",
+    "Odkaz na Google Mapy / profil firmy a sociálne siete (Facebook, Instagram), ak ich máte.",
+    "Citroën C2 VTS: rok výroby a počet km (v inzeráte „kontaktuj nás“).",
+    "VW Transporter T3: v popise inzerátu bolo 8 500 €, v cene 5 000 € – ktorá platí? (na webe 5 000 €).",
+    "Volvo XC60 D4 AWD: v parametroch uvedený predný náhon, v názve AWD – overiť.",
+    "Kompaktný traktor: výkon v kW, Autoprepravník Lorries: parametre bez paliva/prevodovky (príves)."
+  ]
+}

@@ -1,0 +1,16 @@
+{% from "_formular.html" import pole, vyber %}
+{% macro poziadavka() -%}
+{{ pole('znacka_model', 'Značka a model', siroke=True, placeholder='napr. VW Passat Variant') }}
+{{ vyber('karoseria', 'Karoséria', ['Sedan', 'Combi', 'Liftback', 'Iné'], siroke=True) }}
+{{ pole('rok', 'Rok výroby', inputmode='numeric', placeholder='od roku…') }}
+{{ pole('km', 'Počet km', inputmode='numeric', placeholder='najviac…') }}
+{{ vyber('palivo', 'Motorizácia', ['Benzín', 'Diesel', 'Iné']) }}
+{{ pole('motor', 'Objem motora a výkon', placeholder='napr. 2.0 / 110 kW') }}
+{{ vyber('prevodovka', 'Prevodovka', ['Automat', 'Manuál', 'Nezáleží']) }}
+{{ vyber('pohon', 'Pohon', ['Predný', 'Zadný', '4x4', 'Nezáleží']) }}
+{{ pole('vybava', 'Hlavné prvky výbavy', typ='textarea', siroke=True) }}
+{{ pole('meno', 'Meno a priezvisko', req=True, ac='name') }}
+{{ pole('telefon', 'Telefón', typ='tel', ac='tel') }}
+{{ pole('email', 'E-mail', typ='email', req=True, ac='email', siroke=True) }}
+{{ pole('poznamka', 'Poznámka', typ='textarea', siroke=True) }}
+{%- endmacro %}

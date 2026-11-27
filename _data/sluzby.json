@@ -1,0 +1,10 @@
+[
+  {"id": "autobazar", "nazov": "Autobazár", "kratko": "Široká ponuka vozidiel, ktorá čaká práve na vás – od najlacnejších po luxusné.", "odkaz": "ponuka"},
+  {"id": "vykup", "nazov": "Výkup vozidiel", "kratko": "Vyplňte formulár a oceňte svoje vozidlo, cenu vám pošleme v čo najkratšom čase.", "odkaz": "predat-auto"},
+  {"id": "komisia", "nazov": "Komisionálny predaj", "kratko": "Predáme vaše auto za vás – vyčistíme, nafotíme a vybavíme všetky papiere.", "odkaz": "predat-auto#komisia"},
+  {"id": "objednavka", "nazov": "Autá na objednávku", "kratko": "Nenašli ste v ponuke vysnívané auto? Vieme vám ho nájsť.", "odkaz": "na-objednavku"},
+  {"id": "kontrola", "nazov": "Kontrola vozidla pred kúpou", "kratko": "Overíme technický stav, históriu, VIN a diagnostikou elektroniku.", "odkaz": "sluzby#kontrola"},
+  {"id": "stk", "nazov": "Sprostredkovanie STK", "kratko": "STK bez stresu a čakania – sprostredkujeme ju za vás.", "odkaz": "sluzby#stk"},
+  {"id": "dovoz", "nazov": "Dovoz vozidla k vám domov", "kratko": "Papierovanie nechajte na nás. Auto prihlásime a dovezieme až pred váš dom.", "odkaz": "sluzby#dovoz"},
+  {"id": "financovanie", "nazov": "Financovanie a poistenie", "kratko": "Možnosť financovania – zaobstarajte si auto. Poradíme s financovaním aj poistením vozidla.", "odkaz": "sluzby#financovanie"}
+]

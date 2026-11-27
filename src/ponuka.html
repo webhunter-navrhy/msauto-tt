@@ -1,0 +1,80 @@
+{% extends "_base.html" %}
+{% from "_makra.html" import karta %}
+{% set titulek = 'Ponuka áut – autobazár MSAUTO-TT Trnava' %}
+{% set popis = 'Všetky autá na ploche autobazáru MSAUTO-TT v Trnave s cenou, rokom a počtom km. Vyberte si podľa rozpočtu, typu auta, paliva aj prevodovky.' %}
+{% set cesta = 'ponuka/' %}
+{% set auta = data.auta %}
+{% set ceny = auta|map(attribute='cena')|select|list %}
+{% set mn = ((ceny|min) // 500 * 500) %}
+{% set mx = (((ceny|max) + 499) // 500 * 500) %}
+{% set kategorie = [('', 'Všetky'), ('rodinne', 'Rodinné'), ('pracovne', 'Pracovné'), ('sportove', 'Športové'), ('suv', 'SUV'), ('mestske', 'Mestské'), ('veterani', 'Veteráni'), ('ine', 'Iné')] %}
+{% block obsah %}
+<section class="ponuka-hlava">
+  <div class="wrap">
+    <h1>Ponuka áut</h1>
+    <p class="ponuka-hlava__perex">Na ploche je teraz <strong>{{ auta|length }} áut</strong>. Potiahnite cenu, vyberte typ a zvyšok sa prispôsobí. Pri každom aute nájdete fotky, výbavu a VIN.</p>
+  </div>
+</section>
+
+<section class="ponuka" aria-label="Autá v ponuke">
+  <div class="wrap ponuka__mriezka">
+    <form class="filter" data-filter aria-label="Filter áut">
+      <fieldset class="rozsah">
+        <legend class="filter__nazov">Cena</legend>
+        <p class="rozsah__hodnoty"><output data-od>{{ mn|cena }}</output><span aria-hidden="true">–</span><output data-do>{{ mx|cena }}</output></p>
+        <div class="rozsah__jazdec">
+          <span class="rozsah__stopa" aria-hidden="true"><i></i></span>
+          <input type="range" name="od" min="{{ mn }}" max="{{ mx }}" step="500" value="{{ mn }}" aria-label="Cena od">
+          <input type="range" name="do" min="{{ mn }}" max="{{ mx }}" step="500" value="{{ mx }}" aria-label="Cena do">
+        </div>
+      </fieldset>
+      <fieldset class="cipy">
+        <legend class="filter__nazov">Typ auta</legend>
+        {% for k, n in kategorie %}
+        {% set pocet = (auta|selectattr('kategorie', 'contains', k)|list|length) if k else auta|length %}
+        <label><input type="radio" name="kat" value="{{ k }}"{{ ' checked' if not k }}><span>{{ n }} <small>{{ pocet }}</small></span></label>
+        {% endfor %}
+      </fieldset>
+      <button class="filter__prepinac" type="button" data-viac-btn aria-expanded="false" aria-controls="filter-viac">Palivo, prevodovka, radenie <span aria-hidden="true">+</span></button>
+      <div class="filter__viac" id="filter-viac" data-viac>
+      <fieldset class="cipy">
+        <legend class="filter__nazov">Palivo</legend>
+        {% for p in ['Diesel', 'Benzín', 'Benzín + LPG', 'Elektro'] %}
+        <label><input type="checkbox" name="palivo" value="{{ p }}"><span>{{ p }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <fieldset class="cipy">
+        <legend class="filter__nazov">Prevodovka</legend>
+        <label><input type="checkbox" name="prevodovka" value="Manuálna"><span>Manuál</span></label>
+        <label><input type="checkbox" name="prevodovka" value="Automatická"><span>Automat</span></label>
+      </fieldset>
+      <div class="filter__spodok">
+        <label class="radenie"><span class="filter__nazov">Radiť</span>
+          <select name="radenie">
+            <option value="nove">Najnovšie</option>
+            <option value="cena">Najlacnejšie</option>
+            <option value="cenad">Najdrahšie</option>
+            <option value="km">Najmenej km</option>
+          </select>
+        </label>
+        <button class="odkaz-tlacidlo" type="reset">Zrušiť filter</button>
+      </div>
+      </div>
+    </form>
+
+    <div>
+      <p class="ponuka__pocet" aria-live="polite">Na ploche: <strong data-pocet>{{ auta|length }} áut</strong></p>
+      <div class="mriezka-aut mriezka-aut--ponuka" data-plocha>
+        {% for a in auta %}
+        <div class="karta-obal" data-cena="{{ a.cena or 0 }}" data-km="{{ a.km or '' }}" data-kat="{{ a.kategorie|join(' ') }}" data-palivo="{{ a.palivo or '' }}" data-prevodovka="{{ a.prevodovka or '' }}" data-poradie="{{ loop.index }}">{{ karta(a, sizes='(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 30vw') }}</div>
+        {% endfor %}
+      </div>
+      <div class="prazdne" data-prazdne hidden>
+        <p class="prazdne__nadpis">Takéto auto práve na ploche nemáme.</p>
+        <p>Napíšte nám, čo hľadáte, a nájdeme vám ho.</p>
+        <a class="tlacidlo" href="{{ url('na-objednavku') }}">Auto na objednávku</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

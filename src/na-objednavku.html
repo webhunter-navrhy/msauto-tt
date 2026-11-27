@@ -1,0 +1,40 @@
+{% extends "_base.html" %}
+{% from "_formular.html" import formular %}
+{% from "_poziadavka.html" import poziadavka %}
+{% set titulek = 'Autá na objednávku – MSAUTO-TT Trnava' %}
+{% set popis = 'Nenašli ste auto v ponuke? Napíšte, aké hľadáte, a MSAUTO-TT vám ho nájde. Ponuky s fotkami a cenou vrátane dovozu a prihlásenia do evidencie.' %}
+{% set cesta = 'na-objednavku/' %}
+{% block obsah %}
+<section class="podstranka-hlava">
+  <div class="wrap podstranka-hlava__mriezka">
+    <div>
+      <p class="nadpis-mini">Autá na objednávku</p>
+      <h1>Nenašli ste svoje auto? Nájdeme vám ho.</h1>
+      <p class="podstranka-hlava__perex">Nenašli ste v našej ponuke vozidlo podľa vašich predstáv? My vám ho vieme nájsť. Vyplňte formulár a ozveme sa.</p>
+    </div>
+    <figure class="podstranka-hlava__foto">{{ img('auta/volkswagen-arteon-2-0-tdi-_-dsg/1.jpg', 'Volkswagen Arteon z ponuky autobazáru', sizes='(max-width: 900px) 100vw, 45vw') }}</figure>
+  </div>
+</section>
+
+<section class="sekcia kroky" aria-labelledby="kroky-h">
+  <div class="wrap kroky__mriezka">
+    <h2 id="kroky-h">Ako to funguje</h2>
+    <ol class="kroky__zoznam">
+      <li><h3>Poviete nám, čo hľadáte</h3><p>Na úvodnom stretnutí, ktoré môže prebehnúť aj telefonicky, si povieme, aké auto chcete a za koľko.</p></li>
+      <li><h3>Pošleme vám ponuky</h3><p>Každá ponuka, ktorú vám pošleme e-mailom, bude mať fotodokumentáciu, popis vozidla, výbavu, prípadne poškodenie.</p></li>
+      <li><h3>Cena so všetkým</h3><p>Cenu uvádzame vždy vrátane všetkých poplatkov súvisiacich s dovozom a prihlásením do evidencie.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sekcia ziadost" id="formular" aria-labelledby="ziadost-h">
+  <div class="wrap ziadost__mriezka">
+    <div class="ziadost__hlava">
+      <h2 id="ziadost-h">Aké auto hľadáte?</h2>
+      <p>Vyplňte, čo viete. Na zvyšok sa doptáme.</p>
+      <p class="ziadost__tel">Radšej telefonicky? <a href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a></p>
+    </div>
+    {% call formular('Auto na objednávku z webu', 'Odoslať požiadavku') %}{{ poziadavka() }}{% endcall %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{# Formuláre. Endpoint a demo režim zo _data/site.json (formular.endpoint, formular.demo). #}
+{% macro formular(predmet, tlacidlo='Odoslať', trieda='', subory=False) -%}
+<form class="formular {{ trieda }}" method="post"{% if subory %} enctype="multipart/form-data"{% endif %} {% if site.formular.endpoint and not site.formular.demo %}action="{{ site.formular.endpoint }}"{% endif %} data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}">
+  {{ caller() }}
+  <div class="past" aria-hidden="true"><label>Nevypĺňať <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+  <input type="hidden" name="_subject" value="{{ predmet }}">
+  <div class="formular__koniec">
+    <button class="tlacidlo" type="submit">{{ tlacidlo }}</button>
+    <p class="formular-stav" role="status" aria-live="polite"></p>
+  </div>
+</form>
+{%- endmacro %}
+
+{% macro pole(name, label, typ='text', req=False, ac='', siroke=False, placeholder='', inputmode='') -%}
+<label class="pole{{ ' pole--siroke' if siroke }}"><span class="pole__nazov">{{ label }}{% if req %} <abbr title="povinné">*</abbr>{% endif %}</span>
+  {%- if typ == 'textarea' %}<textarea name="{{ name }}" rows="4"{{ ' required' if req }}{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}></textarea>
+  {%- else %}<input name="{{ name }}" type="{{ typ }}"{{ ' required' if req }}{% if ac %} autocomplete="{{ ac }}"{% endif %}{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if inputmode %} inputmode="{{ inputmode }}"{% endif %}>{% endif %}
+</label>
+{%- endmacro %}
+
+{% macro vyber(name, label, moznosti, siroke=False) -%}
+<fieldset class="volba{{ ' pole--siroke' if siroke }}"><legend class="pole__nazov">{{ label }}</legend>
+  <div class="volba__moznosti">{% for m in moznosti %}<label><input type="radio" name="{{ name }}" value="{{ m }}"><span>{{ m }}</span></label>{% endfor %}</div>
+</fieldset>
+{%- endmacro %}
+
+{% macro kontaktne(sprava='Správa', sprava_req=True, tel_req=False, placeholder='') -%}
+{{ pole('meno', 'Meno a priezvisko', req=True, ac='name') }}
+{{ pole('telefon', 'Telefón', typ='tel', req=tel_req, ac='tel') }}
+{{ pole('email', 'E-mail', typ='email', req=True, ac='email', siroke=True) }}
+{{ pole('sprava', sprava, typ='textarea', req=sprava_req, siroke=True, placeholder=placeholder) }}
+{%- endmacro %}
