@@ -1,0 +1,17 @@
+{
+  "znamka": 8,
+  "slabiny": [
+    "Sekce „Koľko chcete dať za auto?“ (PC, buňky 2–3): náhledy aut u cenových pásem jsou malé, asi 50 px, a nic z nich není vidět. Pod pásmem „Nad 20 000 €“ zůstává před „Nové na ploche“ prázdný pruh zhruba 180 px. Náhledy zvětšit na 3–4 fotky po 110–130 px (u pásma se 3 auty ukázat všechny) a mezeru zmenšit na běžný odstup mezi sekcemi.",
+    "Hero na mobilu (390 px, buňky 1–2): pod H1 jde hned vysoká fotka Multivanu s cenovkou. Úvodní text a tlačítko „Pozrieť ponuku“ se tak dostanou až na druhou obrazovku. Fotku na mobilu oříznout na 4:3 a snížit ji. Krátký úvodní text a obě tlačítka dát nad fotku, aby hlavní akce byla vidět hned bez scrollu.",
+    "Fialová sekce „Chcete predať svoje auto?“: karta „Vaše auto ? €“ je jen dekorativní maketa formuláře. Na mobilu zabírá skoro celou obrazovku (buňky 7–8) a na PC odsouvá tlačítko „Oceniť auto online“ až pod sekci, takže zůstává velká prázdná fialová plocha (buňka 6). Kartu udělat jako celou klikací (odkaz na formulář Chcem predať), tlačítko dát hned pod úvodní text vlevo a na mobilu kartu zmenšit, nebo ji skrýt."
+  ],
+  "zavazne": [],
+  "silne": [
+    "Jasný oborový nápad: cenovky „za sklom“ přes fotky aut a procházení podle rozpočtu. Autobazar se pozná na první pohled a stejný motiv se opakuje v hero, ve výpisu aut i v sekci výkupu.",
+    "Brand sedí: celé ostré logo MSAUTO-TT vlevo v hlavičce, fialová #8300E9 jako jediný akcent, telefon v hlavičce na PC.",
+    "Všechno je z briefu: 41 aut se součtem v cenových pásmech 13+15+10+3, rozpětí 1 500–34 000 €, služby, motto i tři Google recenze se zdrojem. Fotky jsou vlastní, ostré a před jednotnou cihlovou zdí.",
+    "Bez typických AI vzorů (marquee, číslování, grain, pás statistik). Na mobilu nic nepřetéká, karty aut jsou čitelné a kontakt s velkým telefonem a navigací je jasný."
+  ],
+  "verdikt": "Prodejný a uvěřitelný redesign autobazaru s vlastním nápadem, klientovým brandem a reálnými auty, který jde odeslat. Před odesláním stojí za to opravit mobilní hero a dekorativní kartu ve výkupu, protože ubírají na konverzi.",
+  "_hash": "46c016d5e37aa3720fa0e5795ad7bb7c8ca38c2f"
+}

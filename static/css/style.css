@@ -123,18 +123,18 @@ h2.nadpis-mini { font-size: 0.82rem; }
   .hero__text { display: contents; }
   .hero .nadpis-mini { order: 1; margin-bottom: -10px; }
   .hero h1 { order: 2; margin-bottom: 0; }
-  .hero__foto { order: 3; }
-  .hero__perex { order: 4; margin-bottom: 0; }
-  .hero__akcie { order: 5; }
+  .hero__perex { order: 3; margin-bottom: 0; }
+  .hero__akcie { order: 4; }
+  .hero__foto { order: 5; margin-bottom: 40px; }
   .hero__foto > img { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
   .cenovka--hero { left: auto; right: 12px; bottom: -28px; width: 250px; }
-  .hero__perex { margin-top: 24px; }
+  .hero__perex { margin-top: 20px; }
 }
 @media (max-width: 480px) {
-  .hero__foto > img { aspect-ratio: 1 / 1; object-position: 22% 70%; }
+  .hero__foto > img { aspect-ratio: 4 / 3; object-position: 30% 66%; }
   .cenovka--hero { width: 214px; right: 8px; bottom: -64px; padding: 12px 14px 14px; }
   .cenovka--hero .cenovka__cena { font-size: 38px; }
-  .hero__perex { margin-top: 72px; }
+  .hero__foto { margin-bottom: 72px; }
 }
 
 /* ---------- sekcie ---------- */
@@ -145,14 +145,14 @@ h2.nadpis-mini { font-size: 0.82rem; }
 @media (max-width: 760px) { .hlava, .hlava--riadok { grid-template-columns: 1fr; } }
 
 /* rozpočtové pásma – tabuľa cien */
-.pasma { padding-top: 0; }
+.pasma { padding-top: 0; padding-bottom: clamp(24px, 3vw, 40px); }
 .pasma__zoznam { border-top: 2px solid var(--ink); }
-.pasmo { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto 48px; align-items: center; gap: 24px; padding: clamp(18px, 2.2vw, 28px) 0; border-bottom: 1px solid var(--ciara); text-decoration: none; transition: background .25s, padding .25s; }
+.pasmo { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto 48px; align-items: center; gap: 24px; padding: clamp(18px, 2.2vw, 28px) 0; border-bottom: 1px solid var(--ciara); text-decoration: none; transition: background .25s, padding .25s; }
 .pasmo__suma { font-size: clamp(48px, 7vw, 112px); }
 .pasmo__pocet { font-weight: 600; color: var(--tlmene); }
 .pasmo__nahlady { display: flex; }
-.pasmo__nahlady span { width: clamp(84px, 9vw, 132px); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; border: 3px solid var(--bg); margin-left: -18px; transition: transform .3s; }
-.pasmo__nahlady span:first-child { margin-left: 0; }
+.pasmo__nahlady { gap: 8px; }
+.pasmo__nahlady span { width: clamp(96px, 9.6vw, 150px); aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; transition: transform .3s; }
 .pasmo__nahlady img { width: 100%; height: 100%; object-fit: cover; }
 .pasmo__sipka { font-size: 2rem; justify-self: end; transition: transform .25s, color .25s; }
 .pasmo:hover .pasmo__suma, .pasmo:hover .pasmo__sipka { color: var(--fial); }
@@ -164,7 +164,8 @@ h2.nadpis-mini { font-size: 0.82rem; }
   .pasmo__nahlady { grid-row: 2; grid-column: 1; }
   .pasmo__pocet { grid-row: 2; grid-column: 2; }
   .pasmo__sipka { display: none; }
-  .pasmo__nahlady span { width: 72px; }
+  .pasmo__nahlady { gap: 6px; overflow: hidden; }
+  .pasmo__nahlady span { width: 76px; flex: none; }
 }
 
 /* karty áut */
@@ -198,8 +199,9 @@ h2.nadpis-mini { font-size: 0.82rem; }
 .predat__mriezka { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
 .predat .nadpis-mini { color: rgb(255 255 255 / .75); }
 .predat h2 { font-size: clamp(52px, 6.6vw, 108px); margin-bottom: 24px; }
-.predat__perex { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); max-width: 40ch; margin-bottom: 36px; }
-.predat__moznosti { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 40px; border-top: 1px solid rgb(255 255 255 / .35); padding-top: 24px; }
+.predat__perex { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); max-width: 40ch; margin-bottom: 28px; }
+.predat__cta { margin-bottom: 44px; }
+.predat__moznosti { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 0; border-top: 1px solid rgb(255 255 255 / .35); padding-top: 24px; }
 .predat__moznosti dt { font-weight: 700; margin-bottom: 6px; }
 .predat__moznosti dd { color: rgb(255 255 255 / .85); font-size: 0.95rem; }
 .cenovka--prazdna { max-width: 400px; width: 100%; justify-self: center; transform: rotate(2.5deg); padding: 24px 26px 26px; gap: 12px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .5); transition: transform .3s; }
@@ -209,10 +211,19 @@ h2.nadpis-mini { font-size: 0.82rem; }
 .cenovka__riadok span { flex: 1; border-bottom: 1.5px dashed #C9BFB1; padding: 6px 0 4px; font-size: 0.9rem; color: var(--tlmene); }
 .cenovka__riadok span.je { color: var(--ink); font-weight: 600; border-bottom-style: solid; border-color: var(--ink); }
 .cenovka__pozn { font-size: 0.8rem; color: var(--tlmene); margin-top: 6px; }
+.cenovka__vyzva { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 14px; border-top: 1.5px solid var(--ink); font-weight: 700; color: var(--fial); }
+.cenovka--prazdna:hover .cenovka__vyzva span { transform: translateX(4px); }
+.cenovka__vyzva span { transition: transform .25s; }
 @media (max-width: 900px) {
   .predat__mriezka { grid-template-columns: 1fr; }
   .predat__moznosti { grid-template-columns: 1fr; }
   .cenovka--prazdna { transform: rotate(-1.5deg); max-width: 340px; }
+}
+@media (max-width: 600px) {
+  .predat__mriezka { gap: 36px; }
+  .cenovka--prazdna { max-width: 280px; justify-self: start; margin-left: 4px; padding: 18px 20px 18px; gap: 6px; }
+  .cenovka--prazdna .cenovka__cena { font-size: 64px; }
+  .cenovka--prazdna .cenovka__riadok { display: none; }
 }
 
 /* na objednávku */

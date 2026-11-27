@@ -32,13 +32,13 @@
         "pocet_pretekajicich": 0
       }
     },
-    "preneseno_PC_MB": 1.26,
+    "preneseno_PC_MB": 1.44,
     "nejvetsi_obrazek_PC": {
       "kB": 142,
       "url": "http://localhost:8765/msauto-tt/img/auta-skoda-superb-iv-2-0-tdi-dsg_-40-000-km-1-1088.webp"
     },
     "snimku_PC": 9,
-    "preneseno_mobil_MB": 2.04,
+    "preneseno_mobil_MB": 2.22,
     "nejvetsi_obrazek_mobil": {
       "kB": 147,
       "url": "http://localhost:8765/msauto-tt/img/auta-opel-movano-3-0-dti-odtahovka-do-3-5-t-1-1200.webp"

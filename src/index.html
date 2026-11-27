@@ -59,7 +59,7 @@
           <span class="pasmo__suma">{{ p.nazov }}</span>
           <span class="pasmo__pocet">{{ v|length }} {{ tvar(v|length, 'auto', 'autá', 'áut') }}</span>
           <span class="pasmo__nahlady" aria-hidden="true">
-            {% for a in (v|sort(attribute='pridane', reverse=true))[:3] %}<span>{{ img(a.foto[0], '', sizes='120px') }}</span>{% endfor %}
+            {% for a in (v|sort(attribute='pridane', reverse=true))[:4] %}<span>{{ img(a.foto[0], '', sizes='150px') }}</span>{% endfor %}
           </span>
           <span class="pasmo__sipka" aria-hidden="true">→</span>
         </a>
@@ -99,11 +99,11 @@
       <p class="nadpis-mini">Výkup a komisionálny predaj</p>
       <h2 id="predat-h">Chcete predať svoje auto?</h2>
       <p class="predat__perex">Vyplňte pár údajov a pošlite fotky. Ozveme sa s cenovou ponukou v čo najkratšom čase.</p>
+      <a class="tlacidlo tlacidlo--biele predat__cta" href="{{ url('predat-auto') }}">Oceniť auto online</a>
       <dl class="predat__moznosti">
         <div><dt>Výkup</dt><dd>Auto pristavíte na prevádzku, posúdime ho a dostanete konkrétnu sumu, ktorú garantujeme.</dd></div>
         <div><dt>Komisionálny predaj</dt><dd>Auto vystavíme u nás, vyčistíme, nafotíme a vybavíme zmluvy, odhlásenie aj prepis.</dd></div>
       </dl>
-      <a class="tlacidlo tlacidlo--biele" href="{{ url('predat-auto') }}">Oceniť auto online</a>
     </div>
     <a class="cenovka cenovka--prazdna" href="{{ url('predat-auto') }}" aria-label="Vyplniť cenovku vášho auta">
       <span class="cenovka__stitok">Vaše auto</span>
@@ -111,7 +111,7 @@
       <span class="cenovka__riadok"><span>Značka a model</span></span>
       <span class="cenovka__riadok"><span>Rok</span><span>Km</span></span>
       <span class="cenovka__riadok"><span>Palivo</span><span>Prevodovka</span></span>
-      <span class="cenovka__pozn">Túto cenovku si vyplníte vo formulári.</span>
+      <span class="cenovka__vyzva">Vyplniť cenovku <span aria-hidden="true">→</span></span>
     </a>
   </div>
 </section>
