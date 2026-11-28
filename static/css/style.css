@@ -246,6 +246,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kontakt__zoznam .ikona{font-size:22px;color:var(--fial);margin-top:2px}
 .kontakt__zoznam small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tlmene);font-weight:600}
 .kontakt__zoznam a,.kontakt__zoznam strong{font-size:18px;font-weight:700;text-decoration:none}
+.kontakt__zoznam a{display:inline-flex;align-items:center;min-height:40px}
 .kontakt__zoznam a:hover{color:var(--fial)}
 .kontakt__akcie{display:flex;flex-wrap:wrap;gap:12px}
 .kontakt__foto{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3.4}
@@ -278,8 +279,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .strana-hlava__foto{position:relative;align-self:stretch;margin:0 calc(var(--pad) * -1) 0 0}
 .strana-hlava__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .strana-hlava__foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(15,14,18,0) 35%)}
-.drobky{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--tlmene-t);margin-bottom:22px}
-.drobky a{text-decoration:none}
+.drobky{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--tlmene-t);margin-bottom:12px;margin-top:-10px}
+.drobky a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
 .drobky a:hover{color:#fff}
 .drobky [aria-current]{color:#fff}
 .skok{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
@@ -356,9 +357,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .info__akcie{display:grid;gap:12px}
 .info__akcie .tlacidlo{min-height:58px;font-size:15px;justify-content:flex-start;padding:0 22px;text-transform:none;letter-spacing:0;font-size:17px}
 .info__akcie .tlacidlo .ikona{font-size:22px}
-.info__tel{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px 18px;background:var(--ink-2);border:1px solid var(--ciara-t);border-radius:var(--r-l);font-size:14px;color:var(--tlmene-t)}
+.info__tel{display:flex;align-items:center;gap:14px;margin-top:20px;padding:10px 18px;background:var(--ink-2);border:1px solid var(--ciara-t);border-radius:var(--r-l);font-size:14px;color:var(--tlmene-t)}
 .info__tel .ikona{font-size:24px;color:var(--fial-svetla)}
-.info__tel a{display:block;color:#fff;font-size:19px;font-weight:800;text-decoration:none;font-stretch:108%}
+.info__tel a{display:flex;align-items:center;min-height:40px;color:#fff;font-size:19px;font-weight:800;text-decoration:none;font-stretch:108%}
 .detail__spodok{background:var(--ink-0);padding:clamp(56px,7vw,96px) 0}
 .detail__stlpce{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,3.6vw,52px);align-items:start}
 .detail h2{font-size:clamp(24px,2.4vw,32px);text-transform:uppercase;margin-bottom:22px}
@@ -464,7 +465,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ziadost h2{font-size:clamp(30px,3.4vw,46px);text-transform:uppercase;margin-bottom:16px}
 .ziadost__hlava p{color:var(--tlmene)}
 .ziadost__hlava{position:sticky;top:110px}
-.ziadost__tel a{color:var(--fial);font-weight:700;text-decoration:none}
+.ziadost__tel a{color:var(--fial);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:40px;vertical-align:middle}
 .ziadost__karta{background:#fff;border:1px solid var(--ciara);border-radius:var(--r-l);padding:clamp(24px,3.4vw,40px);box-shadow:var(--tien)}
 
 /* kontakt stránka */
@@ -569,6 +570,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .paticka__mriezka{grid-template-columns:1fr 1fr;gap:32px 24px}
   .paticka__mriezka>div+div{border-left:0;padding-left:0}
   .paticka__mriezka>div:first-child{grid-column:1/-1}
+  .paticka ul{gap:0}.paticka ul a,.paticka__spodok a{display:inline-flex;align-items:center;min-height:40px}.paticka__kontakt li{align-items:center}.paticka__kontakt .ikona{margin-top:0}
   .strana-hlava__mriezka{grid-template-columns:1fr;gap:0;min-height:0}
   .strana-hlava__text{padding:40px 0 24px}
   .strana-hlava__foto{margin:0 calc(var(--pad) * -1);aspect-ratio:16/10}
