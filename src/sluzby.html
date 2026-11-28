@@ -1,70 +1,73 @@
 {% extends "_base.html" %}
+{% from "_makra.html" import ikona %}
 {% from "_formular.html" import formular %}
 {% from "_poziadavka.html" import poziadavka %}
 {% set titulek = 'Služby – kontrola pred kúpou, STK, dovoz | MSAUTO-TT' %}
 {% set popis = 'Kontrola auta pred kúpou, sprostredkovanie STK, dovoz auta až domov a pomoc s financovaním a poistením. Autobazár MSAUTO-TT, Trstínska cesta 15, Trnava.' %}
 {% set cesta = 'sluzby/' %}
 {% block obsah %}
-<section class="podstranka-hlava podstranka-hlava--uzka">
+<section class="strana-hlava">
   <div class="wrap">
-    <h1>Všetko okolo auta vybavíme</h1>
-    <p class="podstranka-hlava__perex">Okrem predaja a výkupu áut vám pomôžeme s tým, čo ku kúpe auta patrí – od kontroly a papierov až po dovoz pred dom.</p>
-    <nav class="sluzby-skok" aria-label="Služby na tejto stránke">
+    <nav class="drobky" aria-label="Omrvinky"><a href="{{ url('') }}">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Služby</span></nav>
+    <h1>Všetko okolo auta <em>vybavíme</em></h1>
+    <p class="strana-hlava__perex">Okrem predaja a výkupu áut vám pomôžeme s tým, čo ku kúpe auta patrí – od kontroly a papierov až po dovoz pred dom.</p>
+    <nav class="skok" aria-label="Služby na tejto stránke">
       <a href="#kontrola">Kontrola pred kúpou</a><a href="#stk">STK</a><a href="#dovoz">Dovoz až domov</a><a href="#financovanie">Financovanie a poistenie</a><a href="{{ url('predat-auto') }}">Výkup a komisia</a><a href="{{ url('na-objednavku') }}">Autá na objednávku</a>
     </nav>
   </div>
 </section>
 
-<section class="sluzba sluzba--foto" id="kontrola" aria-labelledby="kontrola-h">
+<section class="sluzba" id="kontrola" aria-labelledby="kontrola-h">
   <div class="wrap sluzba__mriezka">
-    <figure class="sluzba__foto">{{ img('auta/bmw-440i-xdrive-grancoupe/7.jpg', 'Prístrojový panel BMW 440i počas kontroly', sizes='(max-width: 900px) 100vw, 50vw') }}</figure>
+    <figure class="sluzba__foto">{{ img('auta/bmw-440i-xdrive-grancoupe/7.jpg', 'Prístrojový panel BMW 440i počas kontroly', sizes='(max-width: 1020px) 100vw, 50vw') }}</figure>
     <div class="sluzba__text">
+      <span class="nadpis-mini">Služba č. 1</span>
       <h2 id="kontrola-h">Kontrola auta pred kúpou</h2>
       <p class="sluzba__perex">Kupujete ojazdené vozidlo? Predídite nepríjemným prekvapeniam.</p>
       <p>Overíme technický stav, históriu vozidla a VIN číslo a pomocou diagnostiky skontrolujeme jeho elektronické systémy. Investujte do istoty ešte pred podpisom kúpnej zmluvy.</p>
-      <a class="odkaz-sipka" href="#kontrola-formular">Objednať kontrolu</a>
+      <a class="tlacidlo" href="#kontrola-formular">{{ ikona('stit') }} Objednať kontrolu</a>
     </div>
   </div>
 </section>
 
-<section class="sluzba" id="stk" aria-labelledby="stk-h">
-  <div class="wrap sluzba__riadok">
-    <h2 id="stk-h">Sprostredkovanie STK</h2>
-    <div>
-      <p class="sluzba__perex">STK bez stresu a čakania.</p>
-      <p>Termín a cestu na technickú a emisnú kontrolu vybavíme za vás. Podrobnosti a cenu vám povieme po telefóne.</p>
-      <a class="odkaz-sipka" href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a>
-    </div>
+<section class="sekcia sekcia--svetla" aria-label="Ďalšie služby">
+  <div class="wrap">
+    <ul class="sluzby3">
+      <li id="stk">
+        <span class="sluzba__ikona">{{ ikona('stk') }}</span>
+        <h2>Sprostredkovanie STK</h2>
+        <p class="sluzba__perex">STK bez stresu a čakania.</p>
+        <p>Termín a cestu na technickú a emisnú kontrolu vybavíme za vás. Podrobnosti a cenu vám povieme po telefóne.</p>
+        <a class="odkaz-sipka" href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }} {{ ikona('sipka') }}</a>
+      </li>
+      <li id="dovoz">
+        <span class="sluzba__ikona">{{ ikona('dovoz') }}</span>
+        <h2>Dovoz až k vám domov</h2>
+        <p class="sluzba__perex">Papierovanie nechajte na nás.</p>
+        <p>Keď sa rozhodnete pre kúpu, vozidlo za vás prihlásime a dovezieme až k vám. Vy si už len užívajte svoje nové auto.</p>
+      </li>
+      <li id="financovanie">
+        <span class="sluzba__ikona">{{ ikona('penazenka') }}</span>
+        <h2>Financovanie a poistenie</h2>
+        <p class="sluzba__perex">Zaobstarajte si auto aj bez celej sumy naraz.</p>
+        <p>Poradíme vám s možnosťami financovania aj s poistením vozidla. Zavolajte a prejdeme to spolu.</p>
+        <a class="odkaz-sipka" href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }} {{ ikona('sipka') }}</a>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="sluzba" id="dovoz" aria-labelledby="dovoz-h">
-  <div class="wrap sluzba__riadok">
-    <h2 id="dovoz-h">Dovoz až k vám domov</h2>
-    <div>
-      <p class="sluzba__perex">Papierovanie nechajte na nás.</p>
-      <p>Keď sa rozhodnete pre kúpu, vozidlo za vás prihlásime a dovezieme až k vám. Vy si už len užívajte svoje nové auto.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sluzba" id="financovanie" aria-labelledby="fin-h">
-  <div class="wrap sluzba__riadok">
-    <h2 id="fin-h">Financovanie a poistenie</h2>
-    <div>
-      <p class="sluzba__perex">Zaobstarajte si auto aj bez celej sumy naraz.</p>
-      <p>Poradíme vám s možnosťami financovania aj s poistením vozidla. Zavolajte a prejdeme to spolu.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sekcia ziadost" id="kontrola-formular" aria-labelledby="kf-h">
-  <div class="wrap ziadost__mriezka">
+<section class="sekcia" id="kontrola-formular" aria-labelledby="kf-h">
+  <div class="wrap ziadost">
     <div class="ziadost__hlava">
+      <span class="nadpis-mini">Kontrola pred kúpou</span>
       <h2 id="kf-h">Objednať kontrolu pred kúpou</h2>
       <p>Napíšte, aké auto idete kupovať. Ozveme sa a dohodneme termín.</p>
+      <p class="ziadost__tel">Radšej telefonicky? <a href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a></p>
     </div>
-    {% call formular('Kontrola pred kúpou z webu', 'Objednať kontrolu') %}{{ poziadavka() }}{% endcall %}
+    <div class="ziadost__karta">
+      {% call formular('Kontrola pred kúpou z webu', 'Objednať kontrolu') %}{{ poziadavka() }}{% endcall %}
+    </div>
   </div>
 </section>
 {% endblock %}

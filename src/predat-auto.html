@@ -1,24 +1,27 @@
 {% extends "_base.html" %}
 {% from "_formular.html" import formular, pole, vyber %}
+{% from "_makra.html" import ikona %}
 {% set titulek = 'Výkup áut a komisionálny predaj – MSAUTO-TT Trnava' %}
 {% set popis = 'Chcete predať auto? Ohodnoťte ho online, pošlite fotky a ozveme sa s cenou. Výkup s garantovanou sumou alebo komisionálny predaj v autobazári v Trnave.' %}
 {% set cesta = 'predat-auto/' %}
-{% block telo %}fialova-hlava{% endblock %}
 {% block obsah %}
-<section class="predat-hlava">
-  <div class="wrap predat-hlava__mriezka">
-    <div>
-      <p class="nadpis-mini">Výkup a komisionálny predaj</p>
-      <h1>Chcete predať svoje auto?</h1>
+<section class="strana-hlava strana-hlava--foto">
+  <div class="wrap strana-hlava__mriezka">
+    <div class="strana-hlava__text">
+      <nav class="drobky" aria-label="Omrvinky"><a href="{{ url('') }}">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Výkup auta</span></nav>
+      <h1>Chcete predať <em>svoje auto?</em></h1>
+      <p class="strana-hlava__perex">Ohodnoťte auto online. Vyplňte údaje, pridajte fotky a ozveme sa s cenovou ponukou v čo najkratšom čase. Počas písania vidíte, ako bude vyzerať cenovka vášho auta.</p>
+      <div class="skok"><a href="#vykup-h">Výkup za garantovanú sumu</a><a href="#komisia">Komisionálny predaj</a></div>
     </div>
-    <p class="predat-hlava__perex">Ohodnoťte auto online. Vyplňte údaje, pridajte fotky a ozveme sa s cenovou ponukou v čo najkratšom čase. Počas písania vidíte, ako bude vyzerať cenovka vášho auta.</p>
+    <figure class="strana-hlava__foto">{{ img('auta/mercedes-benz-cls-350d-_-amg-paket-_-4matic-_-w218/1.jpg', '', sizes='(max-width: 1020px) 100vw, 50vw', eager=True) }}</figure>
   </div>
 </section>
 
-<section class="sekcia vykup" aria-labelledby="vykup-h">
+<section class="sekcia sekcia--svetla" aria-labelledby="vykup-h">
   <div class="wrap vykup__mriezka">
     <div class="vykup__formular">
-      <h2 id="vykup-h" class="nadpis-mini">Ohodnoťte svoje vozidlo online</h2>
+      <span class="nadpis-mini">Výkup auta</span>
+      <h2 id="vykup-h">Ohodnoťte svoje vozidlo online</h2>
       {% call formular('Výkup auta z webu', 'Poslať na ocenenie', trieda='formular--vykup', subory=True) %}
         <div class="formular__skupina" data-cenovka-form-skupina>
           <h3>Auto</h3>
@@ -55,7 +58,7 @@
       {% endcall %}
     </div>
     <aside class="vykup__nahlad" aria-label="Náhľad cenovky vášho auta">
-      <div class="cenovka cenovka--ziva" data-cenovka>
+      <div class="cenovka" data-cenovka>
         <span class="cenovka__stitok">Vaše auto</span>
         <span class="cenovka__cena" data-k="cena">? €</span>
         <span class="cenovka__nazov" data-k="nazov">Značka a model</span>
@@ -69,9 +72,9 @@
   </div>
 </section>
 
-<section class="sekcia kroky" aria-labelledby="kroky-h">
-  <div class="wrap kroky__mriezka">
-    <h2 id="kroky-h">Ako to funguje</h2>
+<section class="sekcia tmave" aria-labelledby="kroky-h">
+  <div class="wrap">
+    <div class="hlava"><span class="nadpis-mini">Výkup za garantovanú sumu</span><h2 id="kroky-h">Ako to funguje</h2></div>
     <ol class="kroky__zoznam">
       <li><h3>Pristavíte auto</h3><p>Po vopred dohodnutom termíne pristavíte vozidlo na prevádzku na Trstínskej ceste 15, kde prebehne obhliadka.</p></li>
       <li><h3>Posúdime ho</h3><p>Naši pracovníci vozidlo posúdia – stav, históriu aj papiere.</p></li>
@@ -80,15 +83,15 @@
   </div>
 </section>
 
-<section class="sekcia komisia" id="komisia" aria-labelledby="komisia-h">
-  <div class="wrap komisia__mriezka">
+<section class="sekcia" id="komisia" aria-labelledby="komisia-h">
+  <div class="wrap komisia">
     <div>
-      <p class="nadpis-mini">Komisionálny predaj</p>
+      <span class="nadpis-mini">Komisionálny predaj</span>
       <h2 id="komisia-h">Nechcete sa trápiť s inzerátmi? Predáme ho za vás.</h2>
       <p>Ak ste momentálne zaneprázdnení alebo len nemáte chuť podávať inzeráty a vybavovať telefonáty, zverte predaj nám. Postaráme sa o vyčistenie a nafotenie auta, vystavíme ho u nás a vybavíme zmluvy, odhlásenie aj prepis vozidla.</p>
-      <a class="tlacidlo" href="tel:{{ site.kontakt.telefon_intl }}">Dohodnúť komisiu {{ site.kontakt.telefon }}</a>
+      <a class="tlacidlo" href="tel:{{ site.kontakt.telefon_intl }}">{{ ikona('tel') }} Dohodnúť komisiu: {{ site.kontakt.telefon }}</a>
     </div>
-    <div class="komisia__podmienky">
+    <div class="podmienky">
       <h3>Podmienky prijatia auta do komisie</h3>
       <ol>
         <li>Vozidlo je plne pojazdné, bez technických závad.</li>

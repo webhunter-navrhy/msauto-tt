@@ -1,17 +1,15 @@
 {% extends "_base.html" %}
+{% from "_makra.html" import ikona %}
 {% set titulek = 'Stránka sa nenašla – MSAUTO-TT' %}
 {% set noindex = True %}
+{% block telo %}tmave-telo{% endblock %}
 {% block obsah %}
-<section class="chyba">
+<section class="chyba tmave">
   <div class="wrap">
-    <div class="cenovka cenovka--prazdna cenovka--404">
-      <span class="cenovka__stitok">Predané?</span>
-      <span class="cenovka__cena">404</span>
-      <span class="cenovka__nazov">Túto stránku na ploche nenájdeme</span>
-    </div>
+    <p class="chyba__kod">404</p>
     <h1>Stránka sa nenašla</h1>
     <p>Možno auto už odišlo k novému majiteľovi. Pozrite sa, čo máme teraz.</p>
-    <a class="tlacidlo" href="{{ url('ponuka') }}">Ponuka áut</a>
+    <a class="tlacidlo" href="{{ url('ponuka') }}">Ponuka vozidiel {{ ikona('sipka') }}</a>
   </div>
 </section>
 {% endblock %}

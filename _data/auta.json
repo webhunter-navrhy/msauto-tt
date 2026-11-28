@@ -73,7 +73,9 @@
    "auta/subaru-impreza-2-0-awd/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/subaru-impreza-2-0-awd/",
-  "pridane": "2026-11"
+  "pridane": "2026-11",
+  "znacka": "Subaru",
+  "typ": "Hatchback"
  },
  {
   "slug": "autoprepravnik-lorries-3500kg",
@@ -149,7 +151,9 @@
    "auta/autoprepravnik-lorries-3500kg/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/autoprepravnik-lorries-3500kg/",
-  "pridane": "2026-11"
+  "pridane": "2026-11",
+  "znacka": "Lorries",
+  "typ": "Úžitkové"
  },
  {
   "slug": "opel-movano-3-0-dti-odtahovka-do-3-5-t",
@@ -257,7 +261,9 @@
    "auta/opel-movano-3-0-dti-odtahovka-do-3-5-t/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/opel-movano-3-0-dti-odtahovka-do-3-5-t/",
-  "pridane": "2026-11"
+  "pridane": "2026-11",
+  "znacka": "Opel",
+  "typ": "Úžitkové"
  },
  {
   "slug": "vw-tiguan-1-4-tsi-dsg",
@@ -345,7 +351,9 @@
    "auta/vw-tiguan-1-4-tsi-dsg/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/vw-tiguan-1-4-tsi-dsg/",
-  "pridane": "2026-11"
+  "pridane": "2026-11",
+  "znacka": "Volkswagen",
+  "typ": "SUV"
  },
  {
   "slug": "audi-a4-b8-3-2-fsi",
@@ -401,7 +409,9 @@
    "auta/audi-a4-b8-3-2-fsi/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/audi-a4-b8-3-2-fsi/",
-  "pridane": "2026-11"
+  "pridane": "2026-11",
+  "znacka": "Audi",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "volvo-xc60-d4-awd",
@@ -485,7 +495,9 @@
    "auta/volvo-xc60-d4-awd/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/volvo-xc60-d4-awd/",
-  "pridane": "2026-11"
+  "pridane": "2026-11",
+  "znacka": "Volvo",
+  "typ": "SUV"
  },
  {
   "slug": "toyota-proace-l2",
@@ -553,7 +565,9 @@
    "auta/toyota-proace-l2/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/toyota-proace-l2/",
-  "pridane": "2026-11"
+  "pridane": "2026-11",
+  "znacka": "Toyota",
+  "typ": "Úžitkové"
  },
  {
   "slug": "volkswagen-transporter-t3-bus-1-6d",
@@ -638,7 +652,9 @@
    "auta/volkswagen-transporter-t3-bus-1-6d/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/volkswagen-transporter-t3-bus-1-6d/",
-  "pridane": "2026-10"
+  "pridane": "2026-10",
+  "znacka": "Volkswagen",
+  "typ": "MPV / minibus"
  },
  {
   "slug": "opel-insignia-grand-sport-1-5",
@@ -718,7 +734,9 @@
    "auta/opel-insignia-grand-sport-1-5/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/opel-insignia-grand-sport-1-5/",
-  "pridane": "2026-10"
+  "pridane": "2026-10",
+  "znacka": "Opel",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "1988-fiat-126p",
@@ -790,7 +808,9 @@
    "auta/1988-fiat-126p/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/1988-fiat-126p/",
-  "pridane": "2026-10"
+  "pridane": "2026-10",
+  "znacka": "Fiat",
+  "typ": "Hatchback"
  },
  {
   "slug": "1969-lincoln-continental-mark-iii-7-5l-v8",
@@ -843,7 +863,9 @@
    "auta/1969-lincoln-continental-mark-iii-7-5l-v8/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/1969-lincoln-continental-mark-iii-7-5l-v8/",
-  "pridane": "2026-10"
+  "pridane": "2026-10",
+  "znacka": "Lincoln",
+  "typ": "Kupé / kabriolet"
  },
  {
   "slug": "renault-espace-2-0-dci-_-7-miest",
@@ -919,7 +941,9 @@
    "auta/renault-espace-2-0-dci-_-7-miest/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/renault-espace-2-0-dci-_-7-miest/",
-  "pridane": "2026-10"
+  "pridane": "2026-10",
+  "znacka": "Renault",
+  "typ": "MPV / minibus"
  },
  {
   "slug": "fiat-ducato-l1h1",
@@ -1011,7 +1035,9 @@
    "auta/fiat-ducato-l1h1/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/fiat-ducato-l1h1/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Fiat",
+  "typ": "Úžitkové"
  },
  {
   "slug": "bmw-440i-xdrive-grancoupe",
@@ -1083,7 +1109,9 @@
    "auta/bmw-440i-xdrive-grancoupe/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/bmw-440i-xdrive-grancoupe/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "BMW",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "renault-21-_-veteran",
@@ -1123,7 +1151,9 @@
    "auta/renault-21-_-veteran/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/renault-21-_-veteran/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Renault",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "peugeot-508-2-0-bluehdi",
@@ -1191,7 +1221,9 @@
    "auta/peugeot-508-2-0-bluehdi/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/peugeot-508-2-0-bluehdi/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Peugeot",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "skoda-superb-iv-2-0-tdi-dsg_-40-000-km",
@@ -1243,7 +1275,9 @@
    "auta/skoda-superb-iv-2-0-tdi-dsg_-40-000-km/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/skoda-superb-iv-2-0-tdi-dsg_-40-000-km/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Škoda",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "mazda-323",
@@ -1388,7 +1422,9 @@
    "auta/mazda-323/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/mazda-323/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Mazda",
+  "typ": "Hatchback"
  },
  {
   "slug": "citroen-c2-vts-1-6",
@@ -1533,7 +1569,9 @@
    "auta/citroen-c2-vts-1-6/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/citroen-c2-vts-1-6/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Citroën",
+  "typ": "Hatchback"
  },
  {
   "slug": "nissan-leaf",
@@ -1605,7 +1643,9 @@
    "auta/nissan-leaf/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/nissan-leaf/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Nissan",
+  "typ": "Hatchback"
  },
  {
   "slug": "kompaktny-traktor-4x4-30-hp",
@@ -1697,7 +1737,9 @@
    "auta/kompaktny-traktor-4x4-30-hp/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/kompaktny-traktor-4x4-30-hp/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Ostatné",
+  "typ": "Ostatné"
  },
  {
   "slug": "peugeot-206-_-1-4i-lpg",
@@ -1773,7 +1815,9 @@
    "auta/peugeot-206-_-1-4i-lpg/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/peugeot-206-_-1-4i-lpg/",
-  "pridane": "2026-09"
+  "pridane": "2026-09",
+  "znacka": "Peugeot",
+  "typ": "Hatchback"
  },
  {
   "slug": "citroen-jumper-l2h2-_-3-0-hdi",
@@ -1861,7 +1905,9 @@
    "auta/citroen-jumper-l2h2-_-3-0-hdi/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/citroen-jumper-l2h2-_-3-0-hdi/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Citroën",
+  "typ": "Úžitkové"
  },
  {
   "slug": "volkswagen-arteon-2-0-tdi-_-dsg",
@@ -1925,7 +1971,9 @@
    "auta/volkswagen-arteon-2-0-tdi-_-dsg/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/volkswagen-arteon-2-0-tdi-_-dsg/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Volkswagen",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "renault-kadjar-1-2-tce",
@@ -1993,7 +2041,9 @@
    "auta/renault-kadjar-1-2-tce/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/renault-kadjar-1-2-tce/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Renault",
+  "typ": "SUV"
  },
  {
   "slug": "citroen-c4-picasso-1-6-hdi",
@@ -2077,7 +2127,9 @@
    "auta/citroen-c4-picasso-1-6-hdi/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/citroen-c4-picasso-1-6-hdi/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Citroën",
+  "typ": "MPV / minibus"
  },
  {
   "slug": "opel-vivaro-1-6-cdti-_-l2h1",
@@ -2145,7 +2197,9 @@
    "auta/opel-vivaro-1-6-cdti-_-l2h1/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/opel-vivaro-1-6-cdti-_-l2h1/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Opel",
+  "typ": "Úžitkové"
  },
  {
   "slug": "volkswagen-multivan-t6-bulli-_-2-0-tdi",
@@ -2218,7 +2272,9 @@
    "auta/volkswagen-multivan-t6-bulli-_-2-0-tdi/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/volkswagen-multivan-t6-bulli-_-2-0-tdi/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Volkswagen",
+  "typ": "MPV / minibus"
  },
  {
   "slug": "mercedes-benz-cls-350d-_-amg-paket-_-4matic-_-w218",
@@ -2279,7 +2335,9 @@
    "auta/mercedes-benz-cls-350d-_-amg-paket-_-4matic-_-w218/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/mercedes-benz-cls-350d-_-amg-paket-_-4matic-_-w218/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Mercedes-Benz",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "toyota-corolla-verso-2-2-d-4d",
@@ -2343,7 +2401,9 @@
    "auta/toyota-corolla-verso-2-2-d-4d/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/toyota-corolla-verso-2-2-d-4d/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Toyota",
+  "typ": "MPV / minibus"
  },
  {
   "slug": "ford-focus-st-2-0-ecoboost-scti",
@@ -2412,7 +2472,9 @@
    "auta/ford-focus-st-2-0-ecoboost-scti/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/ford-focus-st-2-0-ecoboost-scti/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Ford",
+  "typ": "Hatchback"
  },
  {
   "slug": "volkswagen-caravelle-long-t5-1",
@@ -2497,7 +2559,9 @@
    "auta/volkswagen-caravelle-long-t5-1/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/volkswagen-caravelle-long-t5-1/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Volkswagen",
+  "typ": "MPV / minibus"
  },
  {
   "slug": "volkswagen-sharan-2-0-tdi-_-7-miest",
@@ -2565,7 +2629,9 @@
    "auta/volkswagen-sharan-2-0-tdi-_-7-miest/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/volkswagen-sharan-2-0-tdi-_-7-miest/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Volkswagen",
+  "typ": "MPV / minibus"
  },
  {
   "slug": "bmw-316d",
@@ -2609,7 +2675,9 @@
    "auta/bmw-316d/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/bmw-316d/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "BMW",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "peugeot-3008-1-6-hdi",
@@ -2669,7 +2737,9 @@
    "auta/peugeot-3008-1-6-hdi/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/peugeot-3008-1-6-hdi/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Peugeot",
+  "typ": "SUV"
  },
  {
   "slug": "ford-escort-cabrio-1-4i",
@@ -2730,7 +2800,9 @@
    "auta/ford-escort-cabrio-1-4i/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/ford-escort-cabrio-1-4i/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Ford",
+  "typ": "Kupé / kabriolet"
  },
  {
   "slug": "peugeot-207-cc",
@@ -2790,7 +2862,9 @@
    "auta/peugeot-207-cc/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/peugeot-207-cc/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Peugeot",
+  "typ": "Kupé / kabriolet"
  },
  {
   "slug": "yamaha-kodiak-700",
@@ -2850,7 +2924,9 @@
    "auta/yamaha-kodiak-700/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/yamaha-kodiak-700/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Yamaha",
+  "typ": "Ostatné"
  },
  {
   "slug": "mercedes-c-320-cdi",
@@ -2881,7 +2957,9 @@
    "auta/mercedes-c-320-cdi/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/mercedes-c-320-cdi/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Mercedes-Benz",
+  "typ": "Sedan / liftback"
  },
  {
   "slug": "ford-focus-1-5-tdci",
@@ -2933,7 +3011,9 @@
    "auta/ford-focus-1-5-tdci/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/ford-focus-1-5-tdci/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Ford",
+  "typ": "Hatchback"
  },
  {
   "slug": "dacia-duster-1-6-sce-4x4-lpg",
@@ -2997,6 +3077,8 @@
    "auta/dacia-duster-1-6-sce-4x4-lpg/7.jpg"
   ],
   "zdroj": "https://www.autobazartrnava.eu/auto/dacia-duster-1-6-sce-4x4-lpg/",
-  "pridane": "2026-08"
+  "pridane": "2026-08",
+  "znacka": "Dacia",
+  "typ": "SUV"
  }
 ]

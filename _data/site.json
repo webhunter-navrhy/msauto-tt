@@ -7,9 +7,9 @@
   "popis": "Autobazár MSAUTO-TT v Trnave: ojazdené autá od 1 500 do 34 000 €, výkup a komisionálny predaj, autá na objednávku, kontrola pred kúpou a dovoz domov.",
   "navrh": true,
   "domena": "autobazartrnava.eu",
-  "og_image": "hero.jpg",
+  "og_image": "hero-bmw.jpg",
   "logo": "img/logo.svg",
-  "theme_color": "#F3EEE6",
+  "theme_color": "#0F0E12",
   "typ": "AutoDealer",
   "ico": "",
   "kontakt": {
@@ -34,10 +34,25 @@
     "predmet": "Dopyt z webu autobazartrnava.eu"
   },
   "nav": [
-    {"text": "Ponuka áut", "href": "ponuka"},
-    {"text": "Chcem predať", "href": "predat-auto"},
-    {"text": "Na objednávku", "href": "na-objednavku"},
-    {"text": "Služby", "href": "sluzby"},
-    {"text": "Kontakt", "href": "kontakt"}
+    {
+      "text": "Ponuka áut",
+      "href": "ponuka"
+    },
+    {
+      "text": "Chcem predať",
+      "href": "predat-auto"
+    },
+    {
+      "text": "Na objednávku",
+      "href": "na-objednavku"
+    },
+    {
+      "text": "Služby",
+      "href": "sluzby"
+    },
+    {
+      "text": "Kontakt",
+      "href": "kontakt"
+    }
   ]
 }

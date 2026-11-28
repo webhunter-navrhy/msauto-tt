@@ -5,20 +5,21 @@
 {% set popis = 'Nenašli ste auto v ponuke? Napíšte, aké hľadáte, a MSAUTO-TT vám ho nájde. Ponuky s fotkami a cenou vrátane dovozu a prihlásenia do evidencie.' %}
 {% set cesta = 'na-objednavku/' %}
 {% block obsah %}
-<section class="podstranka-hlava">
-  <div class="wrap podstranka-hlava__mriezka">
-    <div>
-      <p class="nadpis-mini">Autá na objednávku</p>
-      <h1>Nenašli ste svoje auto? Nájdeme vám ho.</h1>
-      <p class="podstranka-hlava__perex">Nenašli ste v našej ponuke vozidlo podľa vašich predstáv? My vám ho vieme nájsť. Vyplňte formulár a ozveme sa.</p>
+<section class="strana-hlava strana-hlava--foto">
+  <div class="wrap strana-hlava__mriezka">
+    <div class="strana-hlava__text">
+      <nav class="drobky" aria-label="Omrvinky"><a href="{{ url('') }}">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Auto na objednávku</span></nav>
+      <h1>Nenašli ste svoje auto? <em>Nájdeme vám ho.</em></h1>
+      <p class="strana-hlava__perex">Nenašli ste v našej ponuke vozidlo podľa vašich predstáv? My vám ho vieme nájsť. Vyplňte formulár a ozveme sa.</p>
+      <div class="skok"><a href="#formular">Vyplniť požiadavku</a><a href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a></div>
     </div>
-    <figure class="podstranka-hlava__foto">{{ img('auta/volkswagen-arteon-2-0-tdi-_-dsg/1.jpg', 'Volkswagen Arteon z ponuky autobazáru', sizes='(max-width: 900px) 100vw, 45vw') }}</figure>
+    <figure class="strana-hlava__foto">{{ img('auta/volkswagen-arteon-2-0-tdi-_-dsg/1.jpg', 'Volkswagen Arteon z ponuky autobazáru', sizes='(max-width: 1020px) 100vw, 50vw', eager=True) }}</figure>
   </div>
 </section>
 
-<section class="sekcia kroky" aria-labelledby="kroky-h">
-  <div class="wrap kroky__mriezka">
-    <h2 id="kroky-h">Ako to funguje</h2>
+<section class="sekcia tmave" aria-labelledby="kroky-h">
+  <div class="wrap">
+    <div class="hlava"><span class="nadpis-mini">Autá na objednávku</span><h2 id="kroky-h">Ako to funguje</h2></div>
     <ol class="kroky__zoznam">
       <li><h3>Poviete nám, čo hľadáte</h3><p>Na úvodnom stretnutí, ktoré môže prebehnúť aj telefonicky, si povieme, aké auto chcete a za koľko.</p></li>
       <li><h3>Pošleme vám ponuky</h3><p>Každá ponuka, ktorú vám pošleme e-mailom, bude mať fotodokumentáciu, popis vozidla, výbavu, prípadne poškodenie.</p></li>
@@ -27,14 +28,17 @@
   </div>
 </section>
 
-<section class="sekcia ziadost" id="formular" aria-labelledby="ziadost-h">
-  <div class="wrap ziadost__mriezka">
+<section class="sekcia sekcia--svetla" id="formular" aria-labelledby="ziadost-h">
+  <div class="wrap ziadost">
     <div class="ziadost__hlava">
+      <span class="nadpis-mini">Požiadavka</span>
       <h2 id="ziadost-h">Aké auto hľadáte?</h2>
       <p>Vyplňte, čo viete. Na zvyšok sa doptáme.</p>
       <p class="ziadost__tel">Radšej telefonicky? <a href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a></p>
     </div>
-    {% call formular('Auto na objednávku z webu', 'Odoslať požiadavku') %}{{ poziadavka() }}{% endcall %}
+    <div class="ziadost__karta">
+      {% call formular('Auto na objednávku z webu', 'Odoslať požiadavku') %}{{ poziadavka() }}{% endcall %}
+    </div>
   </div>
 </section>
 {% endblock %}

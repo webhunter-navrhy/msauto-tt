@@ -1,4 +1,4 @@
-<!doctype html>
+{% from "_makra.html" import ikona %}<!doctype html>
 <html lang="{{ site.lang }}">
 <head>
 <meta charset="utf-8">
@@ -17,23 +17,32 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">{% endif %}
 <link rel="icon" href="{{ base }}img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="{{ base }}img/favicon.png">
-<link rel="preload" href="{{ base }}fonts/SofiaSansExtraCondensed-latin-aa184a.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ base }}fonts/GolosText-latin-65c68b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ base }}fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ base }}fonts/Archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+<script>document.documentElement.classList.add('js')</script>
 {% block head %}{% endblock %}
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
 </head>
 <body class="{% block telo %}{% endblock %}">
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
+<div class="lista">
+  <div class="wrap lista__in">
+    <a href="{{ site.mapa }}" target="_blank" rel="noopener">{{ ikona('pin') }}{{ site.kontakt.adresa.ulice }}, {{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</a>
+    <a class="lista__skryt" href="mailto:{{ site.kontakt.email }}">{{ ikona('mail') }}{{ site.kontakt.email }}</a>
+    <span class="lista__vpravo">{{ ikona('hodiny') }}Po – Ne: na objednávku</span>
+    <a href="tel:{{ site.kontakt.telefon_intl }}">{{ ikona('tel') }}<b>{{ site.kontakt.telefon }}</b></a>
+  </div>
+</div>
 <header class="hlavicka">
   <div class="wrap hlavicka__in">
-    <a href="{{ url('') }}" class="logo" aria-label="{{ site.nazev }} – úvod"><img src="{{ base }}{{ site.logo }}" alt="{{ site.nazev }}" width="139" height="48"></a>
+    <a href="{{ url('') }}" class="logo" aria-label="{{ site.nazev }} – úvod"><img src="{{ base }}img/logo-svetle.svg" alt="{{ site.nazev }}" width="154" height="53"></a>
     <nav class="menu" id="menu" aria-label="Hlavná navigácia">
       {% for n in site.nav %}<a href="{{ url(n.href) }}"{% if (sekcia or cesta) and (sekcia or cesta).startswith(n.href) %} aria-current="page"{% endif %}>{{ n.text }}</a>{% endfor %}
       <a class="menu__tel" href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a>
     </nav>
-    <a class="hlavicka__tel" href="tel:{{ site.kontakt.telefon_intl }}"><span>Zavolajte</span> {{ site.kontakt.telefon }}</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__car" aria-hidden="true"></span>Menu</button>
+    <a class="tlacidlo tlacidlo--male hlavicka__cta" href="{{ url('predat-auto') }}">Výkup auta {{ ikona('sipka') }}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__ciary" aria-hidden="true"></span>Menu</button>
   </div>
 </header>
 <main id="obsah">
@@ -41,27 +50,41 @@
 </main>
 <footer class="paticka">
   <div class="wrap">
-    <div class="paticka__hore">
-      <a href="{{ url('') }}" class="paticka__logo"><img src="{{ base }}img/logo-svetle.svg" alt="{{ site.nazev }}" width="208" height="72" loading="lazy"></a>
-      <a class="paticka__tel" href="{{ site.mapa }}" rel="noopener" target="_blank">{{ site.kontakt.adresa.ulice }}, {{ site.kontakt.adresa.mesto }}</a>
-    </div>
-    <div class="paticka__stlpce">
+    <div class="paticka__mriezka">
       <div>
-        <h2>Autobazár</h2>
-        <p>{{ site.kontakt.adresa.ulice }}<br>{{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</p>
-        <p><a href="{{ site.mapa }}" rel="noopener" target="_blank">Otvoriť v mapách</a></p>
-      </div>
-      <div>
-        <h2>Kontakt</h2>
-        <p><a href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a><br><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
-        <p>{{ site.otvaranie }}</p>
+        <a href="{{ url('') }}" class="paticka__logo"><img src="{{ base }}img/logo-svetle.svg" alt="{{ site.nazev }}" width="170" height="59" loading="lazy"></a>
+        <p class="paticka__claim">Autobazár na Trstínskej ceste v Trnave. Predaj, výkup, komisia a autá na objednávku.</p>
       </div>
       <div>
         <h2>Ponuka</h2>
-        <p>{% for n in site.nav %}<a href="{{ url(n.href) }}">{{ n.text }}</a><br>{% endfor %}</p>
+        <ul>{% for n in site.nav %}<li><a href="{{ url(n.href) }}">{{ n.text }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h2>Služby</h2>
+        <ul>
+          <li><a href="{{ url('sluzby') }}#kontrola">Kontrola pred kúpou</a></li>
+          <li><a href="{{ url('sluzby') }}#stk">STK</a></li>
+          <li><a href="{{ url('sluzby') }}#dovoz">Dovoz až domov</a></li>
+          <li><a href="{{ url('sluzby') }}#financovanie">Financovanie</a></li>
+          <li><a href="{{ url('predat-auto') }}#komisia">Komisný predaj</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul class="paticka__kontakt">
+          <li>{{ ikona('pin') }}<a href="{{ site.mapa }}" target="_blank" rel="noopener">{{ site.kontakt.adresa.ulice }}<br>{{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</a></li>
+          <li>{{ ikona('tel') }}<a href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a></li>
+          <li>{{ ikona('mail') }}<a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Otváracie hodiny</h2>
+        <ul class="paticka__kontakt">
+          <li>{{ ikona('hodiny') }}<span>Pondelok – Nedeľa<br>na objednávku</span></li>
+        </ul>
       </div>
     </div>
-    <p class="paticka__spodok">© 2026 {{ site.nazev }} · Autobazár Trnava</p>
+    <div class="paticka__spodok"><span>© 2026 {{ site.nazev }} · Autobazár Trnava</span><span>Obhliadka vždy po telefonickej dohode</span></div>
   </div>
 </footer>
 <script src="{{ asset('js/main.js') }}" defer></script>

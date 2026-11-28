@@ -3,7 +3,9 @@
   "ok": true,
   "chyby": [],
   "varovani": [
-    "Web má noindex (u ostrého webu pravděpodobně chyba)"
+    "Web má noindex (u ostrého webu pravděpodobně chyba)",
+    "Dotykové cíle <40 px na mobilu: 19× (např. a \"Trstínska cesta 15, \" 175×19; a \"0948 856 551\" 99×19; a \"Rozšírené vyhľadávan\" 158×21; a \"Subaru Impreza 2.0 A\" 182×16)",
+    "Podstránek je víc než 60, prošla jsem jen prvních 60"
   ],
   "metriky": {
     "sirky": {
@@ -32,18 +34,18 @@
         "pocet_pretekajicich": 0
       }
     },
-    "preneseno_PC_MB": 1.44,
+    "preneseno_PC_MB": 1.49,
     "nejvetsi_obrazek_PC": {
-      "kB": 142,
-      "url": "http://localhost:8765/msauto-tt/img/auta-skoda-superb-iv-2-0-tdi-dsg_-40-000-km-1-1088.webp"
+      "kB": 150,
+      "url": "http://localhost:8765/msauto-tt/img/auta-mercedes-benz-cls-350d-_-amg-paket-_-4matic-_-w218-1-1088.webp"
     },
-    "snimku_PC": 9,
-    "preneseno_mobil_MB": 2.22,
+    "snimku_PC": 7,
+    "preneseno_mobil_MB": 1.55,
     "nejvetsi_obrazek_mobil": {
-      "kB": 147,
-      "url": "http://localhost:8765/msauto-tt/img/auta-opel-movano-3-0-dti-odtahovka-do-3-5-t-1-1200.webp"
+      "kB": 150,
+      "url": "http://localhost:8765/msauto-tt/img/auta-mercedes-benz-cls-350d-_-amg-paket-_-4matic-_-w218-1-1088.webp"
     },
-    "snimku_mobil": 13,
+    "snimku_mobil": 11,
     "seo": {
       "title": "Autobazár Trnava MSAUTO-TT – ojazdené autá, výkup, na objednávku",
       "description": "Autobazár MSAUTO-TT v Trnave: ojazdené autá od 1 500 do 34 000 €, výkup a komisionálny predaj, autá ",
@@ -58,11 +60,11 @@
       "canonical": true,
       "viewport": true
     },
-    "maly_dotykovy_cil": 0,
-    "font_nadpis": "Sofia Sans EC",
-    "font_text": "Golos Text",
+    "maly_dotykovy_cil": 19,
+    "font_nadpis": "Archivo",
+    "font_text": "Archivo",
     "podstranky": {
-      "stranek": 58,
+      "stranek": 60,
       "obrazku": 250
     }
   }

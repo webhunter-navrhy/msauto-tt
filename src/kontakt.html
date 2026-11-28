@@ -1,28 +1,36 @@
 {% extends "_base.html" %}
+{% from "_makra.html" import ikona %}
 {% from "_formular.html" import formular, kontaktne %}
 {% set titulek = 'Kontakt – autobazár MSAUTO-TT, Trstínska cesta 15, Trnava' %}
 {% set popis = 'Autobazár MSAUTO-TT, Trstínska cesta 15, 917 01 Trnava. Telefón 0948 856 551, e-mail msautott@gmail.com. Obhliadky áut na objednávku, pondelok až nedeľa.' %}
 {% set cesta = 'kontakt/' %}
 {% block obsah %}
-<section class="podstranka-hlava podstranka-hlava--uzka">
+<section class="strana-hlava">
   <div class="wrap">
-    <h1>Kontaktujte nás</h1>
-    <p class="podstranka-hlava__perex">V prípade akýchkoľvek otázok nás neváhajte kontaktovať. Veľmi radi pomôžeme.</p>
+    <nav class="drobky" aria-label="Omrvinky"><a href="{{ url('') }}">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Kontakt</span></nav>
+    <h1>Kontaktujte <em>nás</em></h1>
+    <p class="strana-hlava__perex">V prípade akýchkoľvek otázok nás neváhajte kontaktovať. Veľmi radi pomôžeme.</p>
   </div>
 </section>
-<section class="sekcia kontakt-strana" aria-label="Kontaktné údaje a formulár">
-  <div class="wrap kontakt-strana__mriezka">
+<section class="sekcia sekcia--svetla" aria-label="Kontaktné údaje a formulár">
+  <div class="wrap kontakt-strana">
     <div class="kontakt-strana__udaje">
-      <a class="kontakt-blok__tel" href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a>
-      <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
-      <dl class="kontakt-strana__dl">
-        <div><dt>Adresa</dt><dd>{{ site.kontakt.adresa.ulice }}<br>{{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</dd></div>
-        <div><dt>Otvorené</dt><dd>Pondelok – nedeľa, na objednávku</dd></div>
-      </dl>
-      <a class="odkaz-sipka" href="{{ site.mapa }}" target="_blank" rel="noopener">Otvoriť v mapách</a>
+      <span class="nadpis-mini">Autobazár MSAUTO-TT</span>
+      <h2>Trstínska cesta 15, Trnava</h2>
+      <ul class="kontakt__zoznam">
+        <li>{{ ikona('tel') }}<div><small>Telefón</small><a href="tel:{{ site.kontakt.telefon_intl }}">{{ site.kontakt.telefon }}</a></div></li>
+        <li>{{ ikona('mail') }}<div><small>E-mail</small><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></div></li>
+        <li>{{ ikona('pin') }}<div><small>Adresa</small><strong>{{ site.kontakt.adresa.ulice }}, {{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</strong></div></li>
+        <li>{{ ikona('hodiny') }}<div><small>Otvorené</small><strong>Pondelok – nedeľa, na objednávku</strong></div></li>
+      </ul>
+      <div class="kontakt__akcie">
+        <a class="tlacidlo" href="tel:{{ site.kontakt.telefon_intl }}">{{ ikona('tel') }} Zavolať</a>
+        <a class="tlacidlo tlacidlo--obrys-tmave" href="{{ site.mapa }}" target="_blank" rel="noopener">{{ ikona('navigacia') }} Otvoriť v mapách</a>
+      </div>
     </div>
-    <div>
-      <h2 class="nadpis-mini">Napíšte nám</h2>
+    <div class="ziadost__karta">
+      <span class="nadpis-mini">Napíšte nám</span>
+      <h2 class="kontakt-strana__h">Správa pre autobazár</h2>
       {% call formular(site.formular.predmet, 'Odoslať správu') %}{{ kontaktne() }}{% endcall %}
     </div>
   </div>

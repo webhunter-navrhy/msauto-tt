@@ -41,6 +41,8 @@
     var aktivna = function () {
       var i = Math.round(pas.scrollLeft / pas.clientWidth);
       nahlady.forEach(function (x, j) { x.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      var pn = nahlady[i] && nahlady[i].parentNode, t = nahlady[i];
+      if (pn && (t.offsetLeft < pn.scrollLeft || t.offsetLeft + t.offsetWidth > pn.scrollLeft + pn.clientWidth)) pn.scrollTo({ left: t.offsetLeft - 4, behavior: 'smooth' });
       if (cislo) cislo.textContent = (i + 1) + ' / ' + snimky.length;
     };
     pas.addEventListener('scroll', function () { window.requestAnimationFrame(aktivna); }, { passive: true });
@@ -72,54 +74,120 @@
     vk.addEventListener('input', obnov); vk.addEventListener('change', obnov); obnov();
   }
 
-  // Ponuka: filter podľa ceny, kategórie, paliva, prevodovky + radenie
+  var tvar = function (n, a, b, c) { return n === 1 ? a : (n >= 2 && n <= 4 ? b : c); };
+  var vsetky = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+
+  // Výška hlavičky pre sticky prvky
+  var hl = document.querySelector('.hlavicka');
+  if (hl) {
+    var nastavHl = function () { document.documentElement.style.setProperty('--hl', Math.max(0, hl.getBoundingClientRect().bottom) + 'px'); };
+    nastavHl(); window.addEventListener('resize', nastavHl, { passive: true });
+  }
+
+  // Úvod: záložky najnovších áut podľa účelu
+  var tabKarty = document.querySelector('[data-tab-karty]');
+  if (tabKarty) {
+    var tabs = vsetky('[data-tab]'), tk = vsetky('.karta-li', tabKarty);
+    var tOdkaz = document.querySelector('[data-tab-odkaz]'), tPocet = document.querySelector('[data-tab-pocet]');
+    var zakladOdkaz = tOdkaz ? tOdkaz.getAttribute('href') : '';
+    var ukaz = function (k) {
+      var n = 0, zobr = 0, max = window.matchMedia('(max-width: 760px)').matches ? 4 : 8;
+      tk.forEach(function (c) {
+        var ok = k === 'vsetky' || (' ' + c.dataset.kat + ' ').indexOf(' ' + k + ' ') > -1;
+        if (ok) n++;
+        c.hidden = !(ok && zobr < max); if (ok && zobr < max) zobr++;
+      });
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.tab === k ? 'true' : 'false'); });
+      if (tOdkaz) tOdkaz.setAttribute('href', zakladOdkaz + (k === 'vsetky' ? '' : '?kat=' + k));
+      if (tPocet) tPocet.textContent = '(' + n + ' ' + tvar(n, 'vozidlo', 'vozidlá', 'vozidiel') + ')';
+    };
+    tabs.forEach(function (t) { t.addEventListener('click', function () { ukaz(t.dataset.tab); }); });
+    ukaz((tabs[0] && tabs[0].dataset.tab) || 'vsetky');
+  }
+
+  // Ponuka: filter vľavo + radenie
   var plocha = document.querySelector('[data-plocha]');
   if (plocha) {
-    var karty = Array.prototype.slice.call(plocha.querySelectorAll('.karta-obal'));
+    var karty = vsetky('.karta-li', plocha);
     var f = document.querySelector('[data-filter]');
-    var od = f.querySelector('[name=od]'), dO = f.querySelector('[name=do]');
-    var odV = f.querySelector('[data-od]'), doV = f.querySelector('[data-do]');
-    var stopa = f.querySelector('.rozsah__stopa i');
-    var pocet = document.querySelector('[data-pocet]'), prazdne = document.querySelector('[data-prazdne]');
-    var min = +od.min, max = +od.max;
-    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; };
-    var tvar = function (n) { return n === 1 ? 'auto' : (n >= 2 && n <= 4 ? 'autá' : 'áut'); };
+    var rad = document.querySelector('[data-radenie]');
+    var pocet = document.querySelector('[data-pocet]'), slovo = document.querySelector('[data-pocet-slovo]'), prazdne = document.querySelector('[data-prazdne]');
+    var selecty = ['znacka', 'typ', 'kat', 'cena_do', 'rok_od'];
     var q = new URLSearchParams(location.search);
-    if (q.get('od')) od.value = Math.max(min, +q.get('od'));
-    if (q.get('do')) dO.value = Math.min(max, +q.get('do'));
-    if (q.get('kat')) { var k = f.querySelector('[name=kat][value="' + q.get('kat') + '"]'); if (k) k.checked = true; }
+    selecty.forEach(function (n) {
+      var el = f.elements[n], v = q.get(n);
+      if (el && v && el.querySelector('option[value="' + v.replace(/"/g, '') + '"]')) el.value = v;
+    });
+    ['palivo', 'prevodovka'].forEach(function (n) {
+      var hod = q.getAll(n);
+      vsetky('[name=' + n + ']', f).forEach(function (x) { x.checked = hod.indexOf(x.value) > -1; });
+    });
+    if (rad && q.get('radenie') && rad.querySelector('option[value="' + q.get('radenie') + '"]')) rad.value = q.get('radenie');
 
-    var vyber = function (n) { return Array.prototype.map.call(f.querySelectorAll('[name=' + n + ']:checked'), function (x) { return x.value; }); };
-    var spusti = function (e) {
-      var a = +od.value, b = +dO.value;
-      if (a > b) { if (e && e.target === od) od.value = a = b; else dO.value = b = a; }
-      odV.textContent = fmt(a); doV.textContent = b >= max ? fmt(max) : fmt(b);
-      stopa.style.left = ((a - min) / (max - min) * 100) + '%';
-      stopa.style.right = (100 - (b - min) / (max - min) * 100) + '%';
-      var kat = vyber('kat')[0] || '', pal = vyber('palivo'), pr = vyber('prevodovka');
-      var n = 0;
+    var vyber = function (n) { return vsetky('[name=' + n + ']:checked', f).map(function (x) { return x.value; }); };
+    var kluce = {
+      nove: function (c) { return +c.dataset.poradie; },
+      cena: function (c) { return +c.dataset.cena || 1e9; },
+      cenad: function (c) { return -(+c.dataset.cena); },
+      km: function (c) { return c.dataset.km ? +c.dataset.km : 1e9; },
+      rok: function (c) { return -(+c.dataset.rok); }
+    };
+    var spusti = function () {
+      var v = {}; selecty.forEach(function (n) { v[n] = f.elements[n] ? f.elements[n].value : ''; });
+      var pal = vyber('palivo'), pr = vyber('prevodovka');
+      var cd = +v.cena_do || 0, ro = +v.rok_od || 0, n = 0;
       karty.forEach(function (c) {
-        var cena = +c.dataset.cena;
-        var ok = cena >= a && cena <= b &&
-          (!kat || (' ' + c.dataset.kat + ' ').indexOf(' ' + kat + ' ') > -1) &&
+        var cena = +c.dataset.cena, rok = +c.dataset.rok;
+        var ok = (!v.znacka || c.dataset.znacka === v.znacka) &&
+          (!v.typ || c.dataset.typ === v.typ) &&
+          (!v.kat || (' ' + c.dataset.kat + ' ').indexOf(' ' + v.kat + ' ') > -1) &&
+          (!cd || (cena > 0 && cena <= cd)) &&
+          (!ro || rok >= ro) &&
           (!pal.length || pal.indexOf(c.dataset.palivo) > -1) &&
           (!pr.length || pr.indexOf(c.dataset.prevodovka) > -1);
         c.hidden = !ok; if (ok) n++;
       });
-      var r = f.querySelector('[name=radenie]').value;
-      var kluc = { cena: function (c) { return +c.dataset.cena; }, cenad: function (c) { return -c.dataset.cena; }, km: function (c) { return c.dataset.km ? +c.dataset.km : 1e9; }, nove: function (c) { return +c.dataset.poradie; } }[r];
-      karty.slice().sort(function (x, y) { return kluc(x) - kluc(y); }).forEach(function (c) { plocha.appendChild(c); });
-      pocet.textContent = n + ' ' + tvar(n);
-      prazdne.hidden = n > 0;
+      var r = rad ? rad.value : 'nove', kl = kluce[r] || kluce.nove;
+      karty.slice().sort(function (x, y) { return kl(x) - kl(y) || kluce.nove(x) - kluce.nove(y); }).forEach(function (c) { plocha.appendChild(c); });
+      pocet.textContent = n; if (slovo) slovo.textContent = tvar(n, 'vozidlo', 'vozidlá', 'vozidiel');
+      if (prazdne) prazdne.hidden = n > 0;
       var p = new URLSearchParams();
-      if (a > min) p.set('od', a); if (b < max) p.set('do', b); if (kat) p.set('kat', kat);
+      selecty.forEach(function (k) { if (v[k]) p.set(k, v[k]); });
+      pal.forEach(function (x) { p.append('palivo', x); }); pr.forEach(function (x) { p.append('prevodovka', x); });
+      if (r !== 'nove') p.set('radenie', r);
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
     };
-    f.addEventListener('input', spusti); f.addEventListener('change', spusti);
-    f.addEventListener('reset', function () { setTimeout(spusti, 0); });
-    f.addEventListener('submit', function (e) { e.preventDefault(); });
+    f.addEventListener('change', spusti);
+    if (rad) rad.addEventListener('change', spusti);
+    f.addEventListener('reset', function () { setTimeout(function () { if (rad) rad.value = 'nove'; spusti(); }, 0); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); spusti();
+      var fl = document.querySelector('[data-filtre]');
+      if (fl && fl.classList.contains('je-otvorene')) { fl.querySelector('[data-filtre-btn]').click(); plocha.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
     spusti();
   }
+
+  // Mobil: rozbalenie filtra
+  var fBtn = document.querySelector('[data-filtre-btn]');
+  if (fBtn) {
+    fBtn.addEventListener('click', function () {
+      var o = fBtn.closest('[data-filtre]').classList.toggle('je-otvorene');
+      fBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+  }
+
+  // Detail: tlačidlá predvyplnia správu vo formulári
+  vsetky('[data-sprava]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      var box = document.getElementById('zaujem'), ta = box && box.querySelector('textarea[name=sprava]');
+      if (!ta) return;
+      e.preventDefault();
+      ta.value = b.dataset.sprava;
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }, 450);
+    });
+  });
 
   // Výber fotiek: počet súborov po slovensky
   document.querySelectorAll('[data-subor]').forEach(function (i) {
