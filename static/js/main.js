@@ -50,6 +50,53 @@
       b.addEventListener('click', function () { pas.scrollBy({ left: +b.dataset.pas * pas.clientWidth, behavior: 'smooth' }); });
     });
     aktivna();
+
+    // Lightbox: fotky na celú obrazovku, swipe (scroll-snap), šípky na klávesnici, Esc zatvorí
+    var lb = document.querySelector('[data-lb]');
+    if (lb) {
+      var lbPas = lb.querySelector('[data-lb-pas]'), lbFig = lbPas.children, lbBody = lb.querySelectorAll('[data-lb-bod]');
+      var lbCislo = lb.querySelector('[data-lb-cislo]'), lbZavri = lb.querySelector('[data-lb-zavri]'), lbSpat = null;
+      var lbIdx = function () { return Math.round(lbPas.scrollLeft / lbPas.clientWidth); };
+      var lbChod = function (i, hladko) {
+        i = Math.max(0, Math.min(lbFig.length - 1, i));
+        lbPas.scrollTo({ left: i * lbPas.clientWidth, behavior: hladko ? 'smooth' : 'auto' });
+      };
+      var lbStav = function () {
+        var i = lbIdx();
+        lbBody.forEach(function (b, j) { b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+        if (lbCislo) lbCislo.textContent = (i + 1) + ' / ' + lbFig.length;
+      };
+      var lbOtvor = function (i) {
+        Array.prototype.forEach.call(lbPas.querySelectorAll('img[data-src]'), function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+        lbSpat = document.activeElement;
+        lb.classList.add('je-otvoreny'); document.documentElement.classList.add('lb-otvoreny');
+        lbChod(i, false); lbStav(); lbZavri.focus({ preventScroll: true });
+      };
+      var lbZatvor = function () {
+        var i = lbIdx();
+        lb.classList.remove('je-otvoreny'); document.documentElement.classList.remove('lb-otvoreny');
+        pas.scrollTo({ left: snimky[i].offsetLeft - pas.offsetLeft, behavior: 'auto' });
+        if (lbSpat) lbSpat.focus({ preventScroll: true });
+      };
+      Array.prototype.forEach.call(snimky, function (f, i) { f.addEventListener('click', function () { lbOtvor(i); }); });
+      document.querySelectorAll('[data-lb-otvor]').forEach(function (b) { b.addEventListener('click', function () { lbOtvor(Math.round(pas.scrollLeft / pas.clientWidth)); }); });
+      lbZavri.addEventListener('click', lbZatvor);
+      lb.querySelectorAll('[data-lb-krok]').forEach(function (b) { b.addEventListener('click', function () { lbChod(lbIdx() + +b.dataset.lbKrok, true); }); });
+      lbBody.forEach(function (b) { b.addEventListener('click', function () { lbChod(+b.dataset.lbBod, true); }); });
+      lbPas.addEventListener('scroll', function () { window.requestAnimationFrame(lbStav); }, { passive: true });
+      lbPas.addEventListener('click', function (e) { if (e.target === e.currentTarget || e.target.tagName === 'FIGURE') lbZatvor(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('je-otvoreny')) {
+          if (document.activeElement === pas && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); pas.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * pas.clientWidth, behavior: 'smooth' }); }
+          return;
+        }
+        if (e.key === 'Escape') lbZatvor();
+        else if (e.key === 'ArrowRight') { e.preventDefault(); lbChod(lbIdx() + 1, true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); lbChod(lbIdx() - 1, true); }
+        else if (e.key === 'Tab') { e.preventDefault(); lbZavri.focus(); }
+      });
+      window.addEventListener('resize', function () { if (lb.classList.contains('je-otvoreny')) lbChod(lbIdx(), false); });
+    }
   }
 
   // Živá cenovka vo formulári výkupu

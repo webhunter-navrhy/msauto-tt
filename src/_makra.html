@@ -24,6 +24,8 @@
   'farba': '<path d="M12 3.5c-4.7 0-8.5 3.6-8.5 8 0 4 3.2 7.5 7 7.5 1.4 0 1.9-1 1.4-2.1-.6-1.2.2-2.4 1.6-2.4H17a3.5 3.5 0 0 0 3.5-3.5c0-4-3.8-7.5-8.5-7.5Z"/><circle cx="8" cy="11" r="1"/><circle cx="11.5" cy="7.8" r="1"/><circle cx="15.5" cy="9" r="1"/>',
   'auto': '<path d="M3.5 15.5v-3l2-4.5A2 2 0 0 1 7.3 7h9.4a2 2 0 0 1 1.8 1l2 4.5v3a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1ZM3.5 12.5h17"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
   'foto': '<rect x="3" y="6" width="18" height="13.5" rx="2"/><circle cx="12" cy="12.7" r="3.5"/><path d="M8.5 6 10 3.5h4L15.5 6"/>',
+  'zvacsit': '<path d="M14.5 4h5.5v5.5M9.5 20H4v-5.5M20 4l-6.5 6.5M4 20l6.5-6.5"/>',
+  'zavriet': '<path d="M6 6l12 12M18 6 6 18"/>',
   'navigacia': '<path d="M20.5 3.5 3.5 10.5l7 2.8 2.8 7Z"/>',
 }
 -%}
@@ -44,9 +46,9 @@
     <h3 class="karta__nazov"><a href="{{ url('auto/' ~ a.slug) }}">{{ a.nazov }}</a></h3>
     <p class="karta__typ">{{ [a.karoseria or a.typ, a.motor]|select|join(' · ') }}</p>
     <ul class="karta__spec">
-      {% if a.km %}<li>{{ ikona('tachometer') }}{{ a.km|km }}</li>{% endif %}
-      {% if a.palivo %}<li>{{ ikona('palivo') }}{{ a.palivo }}</li>{% endif %}
-      {% if a.prevodovka %}<li>{{ ikona('prevodovka') }}{{ skrat_prev(a.prevodovka) }}</li>{% endif %}
+      <li title="Najazdené">{{ ikona('tachometer') }}<span>{{ (a.km|km) if a.km else '—' }}</span></li>
+      <li title="Palivo">{{ ikona('palivo') }}<span>{{ a.palivo or '—' }}</span></li>
+      <li title="Prevodovka">{{ ikona('prevodovka') }}<span>{{ skrat_prev(a.prevodovka) or '—' }}</span></li>
     </ul>
     <div class="karta__spodok">
       <p class="karta__cena">{{ a.cena|cena }}</p>

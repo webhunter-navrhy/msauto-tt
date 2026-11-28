@@ -32,6 +32,7 @@
           <button class="galeria__sipka galeria__sipka--l" type="button" data-pas="-1" aria-label="Predchádzajúca fotka">{{ ikona('sipka-l') }}</button>
           <button class="galeria__sipka galeria__sipka--p" type="button" data-pas="1" aria-label="Ďalšia fotka">{{ ikona('sipka') }}</button>
           {% endif %}
+          <button class="galeria__zvacsit" type="button" data-lb-otvor aria-label="Zobraziť fotky na celú obrazovku">{{ ikona('zvacsit') }}</button>
           <span class="galeria__cislo">{{ ikona('foto') }}<span data-snimka>1 / {{ a.foto|length }}</span></span>
         </div>
         {% if a.foto|length > 1 %}
@@ -94,6 +95,16 @@
       </section>
     </div>
   </div>
+</div>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Fotky vozidla {{ a.nazov }}" data-lb>
+  <div class="lb__hlava"><p class="lb__nazov">{{ a.nazov }}<span data-lb-cislo>1 / {{ a.foto|length }}</span></p><button class="lb__zavriet" type="button" data-lb-zavri aria-label="Zavrieť">{{ ikona('zavriet') }}</button></div>
+  <div class="lb__plocha">
+    <div class="lb__pas" data-lb-pas>{% for f in a.foto %}<figure><img data-src="{{ img_url(f, 1920) }}" alt="{{ a.nazov }} – fotka {{ loop.index }}" decoding="async"></figure>{% endfor %}</div>
+    <button class="galeria__sipka galeria__sipka--l" type="button" data-lb-krok="-1" aria-label="Predchádzajúca fotka">{{ ikona('sipka-l') }}</button>
+    <button class="galeria__sipka galeria__sipka--p" type="button" data-lb-krok="1" aria-label="Ďalšia fotka">{{ ikona('sipka') }}</button>
+  </div>
+  <div class="lb__spodok">{% for f in a.foto %}<button class="lb__bod" type="button" aria-label="Fotka {{ loop.index }}" data-lb-bod="{{ loop.index0 }}"></button>{% endfor %}</div>
 </div>
 
 <section class="sekcia podobne" aria-labelledby="podobne-h">
