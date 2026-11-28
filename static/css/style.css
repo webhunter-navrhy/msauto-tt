@@ -135,7 +135,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .karta__rok{position:absolute;left:12px;top:12px;background:rgba(15,14,18,.88);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:4px;letter-spacing:.02em}
 .karta__telo{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
 .karta__nazov{font-size:17px;font-weight:700;font-stretch:104%;letter-spacing:-.005em;line-height:1.25;text-wrap:pretty}
-.karta__nazov a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em}
+.karta__nazov a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:max(2.5em,40px)}
 .karta__nazov a{text-decoration:none}
 .karta__nazov a:hover{color:var(--fial)}
 .karty--tmave .karta__nazov a:hover{color:var(--fial-svetla)}
